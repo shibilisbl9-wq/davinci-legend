@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="Shibili's offline DaVinci Resolve 21 training app.">
+<title>DaVinci Legend</title>
+<meta name="claude:search" content="A personal, offline-capable training app for learning DaVinci Resolve 21, aimed at a Premiere Pro editor who cuts vertical reels. It has a ranked mission path, a colour-cast eye trainer with grading wheels and an RGB parade, a node-order puzzle, spaced-repetition shortcut flashcards, a Premiere-to-Resolve lookup and node-tree recipes. Dark grading-suite look, like a gamified course or Duolingo for colorists.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0b0b0d;--p1:#141418;--p2:#1b1b21;--ln:#2a2a33;--tx:#eceae4;--mu:#8d8c96;--ac:#ff6a2b;--ac2:#ffb347;--r:#ff4d5e;--g:#3ddc84;--b:#4d8dff;--gold:#f5c451;
+--mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,monospace;--sans:-apple-system,system-ui,"Roboto","Segoe UI",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 var(--sans);overscroll-behavior:none}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono)}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:800 12px/1 var(--mono);letter-spacing:.18em;color:var(--mu)}
+.brand b{color:var(--ac)}
+.rk{font:700 11px/1 var(--mono);letter-spacing:.12em;padding:6px 9px;border:1px solid var(--ln);border-radius:20px;color:var(--ac2)}
+.tl{margin-top:10px;height:22px;position:relative;border-radius:4px;background:repeating-linear-gradient(90deg,#1d1d24 0 1px,transparent 1px 12px),var(--p1);border:1px solid var(--ln);overflow:hidden}
+.tl .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(255,106,43,.25),rgba(255,179,71,.35))}
+.tl .ph{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--r);box-shadow:0 0 8px var(--r)}
+.tl .tc{position:absolute;right:6px;top:3px;font:600 11px/16px var(--mono);color:var(--tx);opacity:.85}
+main{padding:16px;max-width:640px;margin:0 auto}
+h1{font:800 30px/1.05 var(--sans);letter-spacing:-.02em;margin:6px 0 4px}
+h2{font:800 12px/1 var(--mono);letter-spacing:.16em;color:var(--mu);margin:22px 0 10px;text-transform:uppercase}
+h3{margin:0 0 4px;font-size:17px;line-height:1.25}
+.sub{color:var(--mu);margin:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:10px 0;position:relative}
+.card.tap:active{transform:scale(.99)}
+.hero{background:radial-gradient(120% 120% at 100% 0,rgba(255,106,43,.18),transparent 60%),var(--p1)}
+.row{display:flex;gap:10px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font:800 22px/1.1 var(--mono)}
+.stat span{font-size:11px;color:var(--mu);letter-spacing:.08em;text-transform:uppercase}
+.chip{display:inline-block;font:700 10px/1 var(--mono);letter-spacing:.08em;padding:5px 7px;border-radius:6px;background:var(--p2);border:1px solid var(--ln);color:var(--mu);margin:0 4px 4px 0;text-transform:uppercase}
+.chip.st{color:#111;background:var(--gold);border-color:var(--gold)}
+.chip.done{color:#0b0b0d;background:var(--g);border-color:var(--g)}
+.chip.boss{color:#fff;background:var(--r);border-color:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;background:var(--ac);color:#140700;font-weight:800;min-height:46px}
+.btn.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--ln)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.4}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(14,14,17,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font:700 10px/1 var(--mono);letter-spacing:.1em;color:var(--mu)}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--ac)}
+.rankhead{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 6px}
+.rankhead b{font:800 14px/1 var(--mono);letter-spacing:.14em}
+.rankhead span{font:600 11px var(--mono);color:var(--mu)}
+.mi{display:flex;gap:12px;align-items:center}
+.dot{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--mono);background:var(--p2);border:1px solid var(--ln);color:var(--mu)}
+.dot.ok{background:var(--g);color:#08140c;border-color:var(--g)}
+.dot.nx{border-color:var(--ac);color:var(--ac);box-shadow:0 0 0 3px rgba(255,106,43,.15)}
+.mi .t{flex:1;min-width:0}
+.mi .t small{color:var(--mu);font:600 11px var(--mono)}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom));animation:up .22s ease}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.sheet .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:6px 12px 10px;background:var(--bg);z-index:2}
+.x{width:40px;height:40px;border-radius:50%;background:var(--p2);border:1px solid var(--ln);font-size:20px}
+.vs{display:grid;grid-template-columns:1fr;gap:8px}
+.vs div{border-radius:12px;padding:12px;border:1px solid var(--ln)}
+.vs .pr{background:#1a1424;border-color:#3a2a55}
+.vs .dv{background:#22140c;border-color:#5a2e14}
+.lbl{font:800 10px/1 var(--mono);letter-spacing:.14em;margin-bottom:6px;display:block}
+.pr .lbl{color:#b48cff}.dv .lbl{color:var(--ac)}
+ul.th{padding-left:18px;margin:6px 0}ul.th li{margin:6px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--ln)}
+.ck:last-child{border:0}
+.box{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--ln);display:grid;place-items:center;margin-top:1px}
+.ck.on .box{background:var(--g);border-color:var(--g);color:#08140c;font-weight:900}
+.ck.on span{color:var(--mu);text-decoration:line-through}
+.tip{border-left:3px solid var(--ac2);padding:8px 12px;background:var(--p1);border-radius:0 10px 10px 0;margin:8px 0}
+.tip.trap{border-color:var(--r)}
+.q{margin:12px 0}
+.opt{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;border-radius:10px;background:var(--p2);border:1px solid var(--ln)}
+.opt.right{background:rgba(61,220,132,.15);border-color:var(--g)}
+.opt.wrong{background:rgba(255,77,94,.13);border-color:var(--r)}
+.why{font-size:13px;color:var(--mu);margin-top:4px}
+input[type=search]{width:100%;padding:13px 14px;border-radius:12px;background:var(--p1);border:1px solid var(--ln);color:var(--tx);font:inherit;outline:none}
+input[type=search]:focus{border-color:var(--ac)}
+.tr{display:grid;grid-template-columns:1fr;gap:2px;padding:11px 0;border-bottom:1px solid var(--ln)}
+.tr .a{color:#b48cff;font-size:13px}.tr .b{font-weight:700}
+.nodes{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+.nodes::-webkit-scrollbar{display:none}
+.node{flex:0 0 auto;min-width:70px;padding:8px 8px 7px;border-radius:8px;background:#23232b;border:1px solid #3a3a46;font:700 10px/1.2 var(--mono);text-align:center;position:relative}
+.node i{display:block;font-style:normal;color:var(--mu);font-size:9px;margin-bottom:3px}
+.node:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:8px;height:2px;background:#555}
+/* games */
+.gwrap{display:grid;grid-template-columns:1fr;gap:10px}
+canvas{display:block;max-width:100%}
+#cv{width:100%;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--ln)}
+.cgrid{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:start}
+.cside{display:flex;flex-direction:column;gap:8px}
+#pv{width:100%;height:110px;border-radius:8px;border:1px solid var(--ln);background:#050506}
+.wheels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wh{text-align:center;font:700 10px var(--mono);letter-spacing:.1em;color:var(--mu)}
+.wheel{position:relative;width:100%;aspect-ratio:1;border-radius:50%;touch-action:none;margin-bottom:6px;
+background:conic-gradient(from -13deg,#ff3d3d 0deg,#ff3df5 42deg,#3d6eff 116deg,#3dfff5 180deg,#3dff6e 222deg,#ffd23d 296deg,#ff3d3d 360deg);border:2px solid #333;filter:saturate(.55)}
+.wheel::before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(20,20,24,.2),rgba(20,20,24,.85))}
+.puck{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.4);left:50%;top:50%;pointer-events:none;box-shadow:0 0 6px #000}
+.meter{height:10px;border-radius:6px;background:var(--p2);overflow:hidden;border:1px solid var(--ln)}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--r),var(--ac2),var(--g));transition:width .1s}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:9px 12px;border-radius:10px;background:var(--p2);border:1px solid var(--ln);font:700 12px var(--mono)}
+.seg button.on{border-color:var(--ac);color:var(--ac)}
+.pzslot{min-height:46px;display:flex;flex-direction:column;gap:6px}
+.pzc{padding:11px 12px;border-radius:10px;background:var(--p2);border:1px solid var(--ln);font:700 12px var(--mono);text-align:left;width:100%}
+.pzc.ok{border-color:var(--g);background:rgba(61,220,132,.12)}
+.pzc.no{border-color:var(--r);background:rgba(255,77,94,.12)}
+.flash{min-height:190px;display:grid;place-items:center;text-align:center;font-size:20px;font-weight:800;cursor:pointer;perspective:800px}
+.flash small{display:block;font:700 10px var(--mono);color:var(--mu);letter-spacing:.14em;margin-bottom:10px}
+.flash .ans{color:var(--ac2);font-family:var(--mono);font-size:24px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--g);color:#08140c;font:800 14px var(--mono);padding:10px 16px;border-radius:30px;z-index:40;animation:up .2s ease;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.muted{color:var(--mu)}
+.small{font-size:13px}
+a{color:var(--ac2)}
+.studio{font:700 10px var(--mono);color:#111;background:var(--gold);padding:2px 5px;border-radius:4px;margin-left:4px;vertical-align:middle}
+.streak{font-size:28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow"><div class="brand">DAVINCI<b>//</b>LEGEND</div><button class="rk" id="rk" data-a="me"></button></div>
+  <div class="tl" id="tl"><div class="fill"></div><div class="ph"></div><div class="tc"></div></div>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="sheet"></div>
+<script>
+/* DaVinci Legend — curriculum data. Facts checked against the DaVinci Resolve 21.0.3 manual on Shibili's Mac (2026-12-18). */
+const RANKS = [
+  { n: "SWITCH", sub: "Premiere brain → Resolve brain", xp: 0 },
+  { n: "CUTTER", sub: "Reels faster than Premiere", xp: 150 },
+  { n: "COLORIST", sub: "Nodes, scopes, primaries", xp: 400 },
+  { n: "SCIENTIST", sub: "Color management, keys, windows", xp: 750 },
+  { n: "LOOKSMITH", sub: "ZEE, Dr. Sara, ETHRA looks", xp: 1150 },
+  { n: "COMPOSITOR", sub: "Fusion + Fairlight", xp: 1550 },
+  { n: "SPEED DEMON", sub: "Templates, roundtrips, automation", xp: 1950 },
+  { n: "LEGEND", sub: "Boss fights on real jobs", xp: 2400 }
+];
+
+const M = [
+/* ───────── RANK 0 · SWITCH ───────── */
+{id:"m01",r:0,t:"Seven doors, one house",page:"All pages",min:10,xp:40,
+pb:"One window. Panels everywhere. Dynamic Link to AE, round-trips to grade.",
+rs:"Pages along the bottom (Media, Cut, Edit, Fusion, Color, Fairlight, Deliver), and in 21 a new Photo page. They all share ONE timeline: a grade on Color shows on Edit instantly.",
+th:["Every page is a different job on the same timeline. You don't need Dynamic Link or any export round trip.","Projects live in a database (Project Manager), not in loose .prproj files. To back one up: right-click > Export Project (.drp).","The Media Pool is your Project panel. Smart Bins filter by metadata automatically. Power Bins appear in EVERY project, so your ZEE logo, SFX and outro go there once."],
+mac:["Project Manager → New Project “DV-LEGEND-PLAYGROUND”.","Click every page in the bottom bar once. Say out loud what each is for.","Make a Power Bin “MODUS KIT”: ZEE logo, outro, your go-to whooshes.","Export the project (.drp) into ~/Claude/Projects/davinci-legend/proofs/."],
+pro:"Preferences > User > Project Save and Load: turn on Live Save + Project Backups. A crash won't cost you an edit.",
+trap:"Deleting a project in Project Manager deletes it from the database. Export a .drp first.",
+proof:"A .drp in proofs/",
+q:[{q:"Assets you want in EVERY project go in a…",o:["Smart Bin","Power Bin","Timeline bin","Gallery album"],a:1,w:"Power Bins are shared across all projects on that database."},
+{q:"You grade on Color. When does Edit show it?",o:["After render","After Dynamic Link refresh","Instantly, same timeline","After XML export"],a:2,w:"One timeline, many pages."}]},
+
+{id:"m02",r:0,t:"Make Resolve speak Premiere",page:"Keyboard",min:8,xp:40,
+pb:"Your hands know Cmd-K, Q, W, C, V. Years of muscle memory.",
+rs:"DaVinci Resolve menu > Keyboard Customization > preset dropdown > Premiere Pro. Your hands keep working while your brain learns the new ideas.",
+th:["Learning a new NLE and new keys at the same time doubles the pain. Swap the keymap so you only learn concepts.","Color and Fusion shortcuts are Resolve-only anyway. Drill those in the Dojo.","Learn the default Resolve keys too, for when you sit at Fahad's Mac: A select, T trim, B blade, Cmd-\\ split, N snapping, W dynamic trim, M marker."],
+mac:["Keyboard Customization → choose the Premiere Pro preset → Save As “SHIBILI”.","Cut with Cmd-K, ripple with Q/W. Then on Color, check Option-S still adds a serial node.","Search the command list for “Split Clips” and “Grab Still”. See what keys they're on."],
+pro:"If the preset moved them, map one spare key to Grab Still and one to Add Serial Node. You'll do each 500 times a day.",
+trap:"In the default keymap, split is Cmd-\\ (Timeline > Split Clips), NOT Cmd-B. Half of YouTube gets this wrong.",
+proof:"Screenshot of your saved keymap",
+q:[{q:"Default Resolve key to split clips at the playhead?",o:["Cmd-B","Cmd-K","Cmd-\\","C"],a:2,w:"Timeline > Split Clips = Cmd-\\ in the default Resolve keymap."},
+{q:"Why switch to the Premiere preset first?",o:["Resolve keys are worse","You only learn concepts, not keys, while ramping","It unlocks Studio","It's needed for 9:16"],a:1,w:"Cut the learning load in half."}]},
+
+{id:"m03",r:0,t:"The 9:16 house project",page:"Project Settings",min:12,xp:50,
+pb:"New Sequence → custom 1080×1920, or drop a vertical clip in and match.",
+rs:"Project Settings (gear, bottom right) > Master Settings: Timeline resolution 1920×1080 + tick “Use vertical resolution”. Set the frame rate BEFORE you build timelines.",
+th:["Timeline frame rate is effectively locked once timelines exist. Decide 25, 30 or 59.94 first.","Image Scaling > Mismatched resolution files → “Scale full frame with crop”: every 16:9 Canon clip fills the vertical frame automatically. Then reframe with Inspector > Position.","Save it all as a preset: Project Settings > Presets > Save As “MODUS 9x16”. Every reel starts right."],
+mac:["Set the resolution, tick vertical, and set the frame rate to match your ZEE footage.","Image Scaling → Scale full frame with crop.","Save the preset and set it as the default for new projects.","Drop a 16:9 Canon clip in. Confirm it fills the frame, then slide it with Inspector > Position X."],
+pro:"A timeline can override project settings: right-click it > Timelines > Timeline Settings, then untick Use Project Settings. Good for the odd 4:5 feed post.",
+trap:"iPhone footage is variable frame rate. If you see drift or stutter, transcode to constant frame rate first (you already force 59.94 in Premiere).",
+proof:"Screenshot of the saved preset",
+q:[{q:"Quickest vertical timeline?",o:["Rotate clips 90°","Tick “Use vertical resolution”","Smart Reframe","Export at 9:16"],a:1,w:"It swaps the width and height of the timeline resolution."},
+{q:"Make 16:9 clips fill a 9:16 timeline automatically with…",o:["Scale entire image to fit","Scale full frame with crop","Stretch frame to all corners","Center crop, no resize"],a:1,w:"Fills the frame and crops the sides. Then reframe."}]},
+
+{id:"m04",r:0,t:"Proxies, cache, card dumps",page:"Media",min:10,xp:40,
+pb:"Ingest settings > Create Proxies. Toggle the proxy button.",
+rs:"Right-click clips > Generate Proxy Media. Playback > Render Cache > Smart. The Media page Clone tool copies camera cards and verifies them with a checksum report.",
+th:["Proxies are separate small files you can move and relink. Optimized Media is Resolve's internal cache of a clip. For EOS R long-GOP 4K and GoPro HEVC, use proxies.","Render Cache: red line above the timeline = not cached, may stutter. Blue = cached.","You already have Blackmagic Proxy Generator Lite installed. It watches folders and builds proxies while you do other work."],
+mac:["Generate proxies for one ZEE shoot folder.","Toggle proxy playback (Playback menu) and feel the difference.","Render Cache → Smart. Add a heavy effect and watch red turn blue.","Clone an EOS_DIGITAL card to Extreme SSD with the Clone tool."],
+pro:"Keep proxies and cache on Extreme SSD, never on the system drive.",
+trap:"Before a final render, make sure “Use proxy media” is OFF in Deliver.",
+proof:"Clone checksum report saved",
+q:[{q:"Verified card backup inside Resolve?",o:["Media page Clone tool","Deliver page","Fairlight","Project Manager"],a:0,w:"The Clone tool copies to one or more destinations and writes a checksum report."},
+{q:"A red line over the timeline means…",o:["Clip offline","Not cached, may stutter","Audio clipping","Proxy missing"],a:1,w:"Red = uncached, blue = cached."}]},
+
+/* ───────── RANK 1 · CUTTER ───────── */
+{id:"m05",r:1,t:"Cut page = reel machine",page:"Cut",min:15,xp:60,
+pb:"Bin → Source Monitor → I/O → insert. Lots of opening clips one by one.",
+rs:"Cut page: Source Tape plays every clip in the bin as ONE long tape. Dual timeline: the top shows the whole reel, the bottom is zoomed in. Smart Insert drops a clip at the nearest edit point.",
+th:["Source Tape kills footage dumps. Scrub a 40-clip ZEE shoot like one file, mark I/O, append.","The upper timeline always shows the whole reel. For a 30–45 s 9:16 piece, pacing is everything, and you see it at a glance.","Sync Bin lines up Canon + iPhone angles so you choose angles like a director."],
+mac:["Cut page → viewer to Source Tape.","Build a 20 s ZEE walkthrough rough using only I, O and append.","Trim on the lower timeline. Judge the pace on the upper one."],
+pro:"Do selects on Cut and polish on Edit. Same timeline, so switch any time.",
+trap:"Cut has no Premiere-style track targeting. Don't fight it: go to Edit for layered B-roll.",
+proof:"Timeline ROUGH_01 (20 s)",
+q:[{q:"Scrub an entire bin as one continuous clip with…",o:["Sync Bin","Source Tape","Smart Bin","Media Pool list view"],a:1,w:"Source Tape plays every clip in the bin back to back."},
+{q:"Canon + iPhone of the same moment, pick angles fast:",o:["Sync Bin","Power Bin","Compound clip","Fusion"],a:0,w:"Sync Bin shows synced angles side by side."}]},
+
+{id:"m06",r:1,t:"Edit page muscle",page:"Edit",min:15,xp:60,
+pb:"Q/W ripple to playhead. A = track select forward. Ripple-trim with the ripple tool.",
+rs:"Modes: A selection, T trim, B blade. In TRIM mode, Shift-[ / Shift-] ripple the start/end to the playhead (your Q/W). Option-Y selects clips forward on all tracks. W toggles Dynamic Trim (roll while playing with J/K/L).",
+th:["Snapping is N. Linked selection toggle is Cmd-Shift-L.","Shift-[ resizes in Selection mode but RIPPLES in Trim mode. Same key, different mode.","Dynamic Trim (W) + J/K/L = trim to the rhythm of the music while it plays. A reel cheat code."],
+mac:["Cut a ZEE talking head: split the umms with Cmd-\\, ripple the gaps in Trim mode.","W → J/K/L to roll a cut while playing, on the beat.","Option-Y and drag to make space for a new B-roll."],
+pro:"Mark the music beats with M while it plays, then snap (N) your cuts to the markers.",
+trap:"Forgetting Dynamic Trim is on: J/K/L will keep trimming instead of playing. Press W again to exit.",
+proof:"A 30 s talking-head cut",
+q:[{q:"Premiere's Q (ripple start to playhead) in Resolve?",o:["Shift-[ in Trim mode","Shift-[ in Selection mode","Cmd-\\","Option-Y"],a:0,w:"Trim mode ripples, Selection mode only resizes."},
+{q:"Select everything forward of the playhead on all tracks?",o:["Cmd-A","Option-Y","Shift-Y","A"],a:1,w:"Option-Y = select clips forward on all tracks."}]},
+
+{id:"m07",r:1,t:"Speed ramps that slap",page:"Edit",min:12,xp:60,
+pb:"Time Remapping rubber band + Optical Flow.",
+rs:"Cmd-R shows Retime Controls on the clip. Right-click > Retime Curve gives you the speed graph. Right-click > Change Clip Speed for constant speed. Inspector > Retime Process: Optical Flow (free); Speed Warp is Studio.",
+th:["In Retime Controls you add speed points, then set a different speed between them.","Smooth the Retime Curve handles for the whoosh-then-slow ramp.","Shoot 50/60p on the EOS R. In a 25/30p timeline that's clean slow motion with no interpolation."],
+mac:["On a ZEE gimbal push: Cmd-R, add 2 speed points, middle 300%, ends 100%.","Open the Retime Curve, ease the corners.","Retime Process → Optical Flow, Motion Estimation → Enhanced Better. Compare with Nearest."],
+pro:"Put the speed peak ON the music hit, plus a whoosh from MODUS KIT on the same frame.",
+trap:"Speed Warp is Studio only. On free, Optical Flow + Enhanced Better is your ceiling, so shoot higher fps when you can.",
+proof:"A 5 s ramp exported",
+q:[{q:"Show Retime Controls on the Edit page:",o:["R","Cmd-R","Shift-R","Option-R"],a:1,w:"Cmd-R on Edit. (On Color, Cmd-R is Resolve Live, a different page.)"},
+{q:"Best FREE interpolation for slow-mo?",o:["Speed Warp","Optical Flow","Frame Blend","Nearest"],a:1,w:"Speed Warp needs Studio."}]},
+
+{id:"m08",r:1,t:"Titles & captions",page:"Edit + Fusion",min:15,xp:60,
+pb:"Essential Graphics, MOGRTs, Speech to Text captions.",
+rs:"Effects > Titles > Fusion Titles: Text+ is your styled caption tool. Subtitle tracks handle SRTs. “Create Subtitles from Audio” and AI Animated Subtitles are STUDIO.",
+th:["Text+ is a Fusion tool on the Edit page: full typography, shading elements, and you can animate it in Fusion.","Free workflow: transcribe with your faster_whisper setup → SRT → File > Import > Subtitle. Style the track in the Inspector.","Build one “ZEE HOOK” Text+ (font, stroke, safe zone) and save it as a template in rank 5. Every reel matches."],
+mac:["Text+ on V2: a ZEE hook line, kept out of the IG UI zones.","Import an SRT from whisper onto a subtitle track.","Style the subtitle track. Export one frame as a still."],
+pro:"Caption Style 1 (text behind the presenter) works in Resolve too: Text+ on V2, the presenter cut out above it. On free, use a tracked window/roto in Fusion instead of Magic Mask.",
+trap:"9:16 safe zone: keep text out of the top ~10% and bottom ~20%, where IG's UI and caption sit.",
+proof:"A still with hook + subtitles",
+q:[{q:"On FREE Resolve, auto-captions come from…",o:["Create Subtitles from Audio","Your whisper SRT → Import Subtitle","Fairlight","Text+ auto"],a:1,w:"Create Subtitles from Audio is Studio-only."},
+{q:"Styled animated title tool:",o:["Text+","Subtitle track","Data Burn-In","Marker"],a:0,w:"Text+ is the Fusion title tool."}]},
+
+{id:"m09",r:1,t:"Deliver for Instagram",page:"Deliver",min:10,xp:50,
+pb:"Export Media / Media Encoder H.264 preset.",
+rs:"Deliver > Custom: MP4, H.264, 1080×1920, timeline fps, Quality “Restrict to” about 16,000–25,000 Kb/s, AAC audio. Save as preset “IG REEL 9x16”. Add to Render Queue → Render All.",
+th:["Instagram re-encodes everything. A clean, high-bitrate H.264 survives it best.","Render as Single clip, not Individual clips, or you get 40 files.","Quick Export (File menu) is for drafts to Farjad. The full preset is for finals."],
+mac:["Build the preset, render a 10 s test.","Send it to your Android and compare with the Resolve viewer side by side.","Write down what shifted (contrast? saturation?). That's homework for rank 3."],
+pro:"Name files CLIENT_job_v1.mp4 and bump the version every render. Never overwrite (Pet rule 1).",
+trap:"Gamma shift: a Mac viewer and a phone can disagree. Don't regrade blind; test (mission “Color management”).",
+proof:"IG preset + test render",
+q:[{q:"One file for the whole timeline:",o:["Individual clips","Single clip","Render cache","Quick Export only"],a:1,w:"Single clip = one file."},
+{q:"Fast draft for Farjad's review?",o:["Quick Export","Fairlight bounce","Media page","Clone tool"],a:0,w:"File > Quick Export."}]},
+
+/* ───────── RANK 2 · COLORIST ───────── */
+{id:"m10",r:2,t:"Scopes are your eyes",page:"Color",min:15,xp:60,
+pb:"Lumetri Scopes, mostly ignored. Graded by eye on the iMac.",
+rs:"Workspace > Video Scopes. Waveform = brightness left to right. Parade = R, G, B side by side. Vectorscope = hue + saturation, with a Skin Tone Indicator line.",
+th:["Your eyes adapt in 30 seconds and phone screens lie. Scopes don't.","Parade: on a white wall or grey area, the R, G and B traces should line up. One channel higher = a cast.","Vectorscope: skin of every ethnicity sits near the skin line. That line is your anchor for ZEE agents and Dr. Sara's patients."],
+mac:["Open Parade + Vectorscope on a ZEE interior.","Find the white wall in the parade. Blue lower than red = warm cast.","Turn on the Skin Tone Indicator and check the agent's face trace."],
+pro:"Play Cast Hunter in the Dojo daily. It trains the parade-reading reflex from your phone.",
+trap:"Don't force neutral on golden-hour shots. Neutral is a starting point, not a law.",
+proof:"Screenshot: parade before/after",
+q:[{q:"On a white wall, the parade shows red higher than blue. The cast is…",o:["Cool/blue","Warm/orange","Green","None"],a:1,w:"More red than blue in neutrals = warm."},
+{q:"Which scope has the skin line?",o:["Waveform","Parade","Vectorscope","Histogram"],a:2,w:"The vectorscope's Skin Tone Indicator."}]},
+
+{id:"m11",r:2,t:"Nodes, not layers",page:"Color",min:15,xp:70,
+pb:"Lumetri: one panel, fixed order, everything stacked in one effect.",
+rs:"Each node does ONE job. Option-S adds a serial node after the current one, Shift-S before it. Cmd-D enables/disables the selected node. Right-click > Node Label to name it.",
+th:["Data flows left to right. Balance before look, look before the output transform.","One job per node: when Farjad says “too orange”, you switch off just the skin node.","Shift-D bypasses the entire grade (before/after). Shift-H shows only the selected key (Highlight)."],
+mac:["Build 01 BALANCE → 02 EXPOSURE → 03 SAT → 04 LOOK with Option-S. Label each one.","Cmd-D each node off and on. Watch what changes.","Shift-D for a full before/after."],
+pro:"Label nodes in CAPS with numbers. At 2 am before a deadline you'll thank yourself.",
+trap:"Grading everything in node 1 is a Lumetri habit, and you lose the ability to fix one thing.",
+proof:"A labelled 4-node tree still",
+q:[{q:"Add a serial node AFTER the current one:",o:["Option-S","Shift-S","Option-P","Cmd-S"],a:0,w:"Option-S. Shift-S adds one before."},
+{q:"Bypass the whole grade for before/after:",o:["Cmd-D","Shift-D","Shift-H","Option-D"],a:1,w:"Cmd-D toggles one node, Shift-D bypasses all grades."}]},
+
+{id:"m12",r:2,t:"Lift · Gamma · Gain · Offset",page:"Color",min:15,xp:70,
+pb:"Lumetri wheels: Shadows/Midtones/Highlights + Temp/Tint sliders.",
+rs:"Primaries: Lift (shadows), Gamma (mids), Gain (highlights), Offset (everything). Plus Temp, Tint, Contrast, Pivot, Midtone Detail, Saturation.",
+th:["Offset moves the whole signal. It's the best balance tool, especially on log. Balance with Offset, shape with Lift/Gamma/Gain.","Push a wheel TOWARD a colour to add it. To remove orange, push toward blue, the opposite side.","Contrast pivots around Pivot: lower it for dark and moody, raise it for bright, airy ZEE interiors."],
+mac:["Balance a ZEE interior with Offset only, watching the white wall in the parade.","Gain up for airy, Lift down a touch for depth.","Midtone Detail +30 then −30. Feel what texture does."],
+pro:"Midtone Detail is your free “clarity”. Small negative MD on skin = gentle soften without Studio's Beauty.",
+trap:"Lift both brightens AND tints the shadows. On Rec.709 footage, tiny moves only.",
+proof:"Before/after still",
+q:[{q:"Wheel that moves the ENTIRE signal:",o:["Lift","Gamma","Gain","Offset"],a:3,w:"Offset shifts everything. Best for balance."},
+{q:"To remove an orange cast, push toward…",o:["Orange","Blue","Green","Magenta"],a:1,w:"Push toward the complementary colour."}]},
+
+{id:"m13",r:2,t:"HDR palette = window killer",page:"Color",min:12,xp:60,
+pb:"Highlights slider + Lumetri HSL to fake it.",
+rs:"The HDR palette splits the image into exposure zones (Black, Dark, Shadow, Light, Highlight, Specular). Each zone has its own exposure + colour balance with soft, stop-based falloff.",
+th:["Zones are defined in stops with overlapping falloff, so there are no hard key edges.","ZEE windows: pull the Highlight zone down and cool it slightly. Bright window, outside still readable.","Zone colour balance = grade the highlights warm and the shadows cool without any qualifier."],
+mac:["On a ZEE shot with a hot window: HDR palette → Highlight zone → exposure down.","Adjust the zone range/falloff until the frame edges have no halo.","Compare with the qualifier approach later (mission Qualifiers)."],
+pro:"The HDR palette behaves best in a colour-managed timeline (DaVinci Intermediate). Its zones act like real camera stops.",
+trap:"Clipped is clipped. A pure-white window can't be recovered: expose for it, or bracket and blend (your hdr-way skill).",
+proof:"Window before/after",
+q:[{q:"HDR palette zones are defined by…",o:["Hue","Exposure stops","Saturation","Windows"],a:1,w:"Stop-based luminance zones with soft falloff."},
+{q:"A blown 100% white window:",o:["HDR palette restores it","Qualifier restores it","It's gone, so shoot/bracket better","Use a LUT"],a:2,w:"There is no data to bring back."}]},
+
+{id:"m14",r:2,t:"Copy grades like a machine",page:"Color",min:12,xp:60,
+pb:"Copy/paste Lumetri, adjustment layers, presets.",
+rs:"Middle-click a thumbnail = copy the current grade onto it. Grab Still = Option-Cmd-G (Gallery). On Edit: copy, then Option-V Paste Attributes. Groups and Shared Nodes for rules that apply to many clips.",
+th:["Right-click a still > Apply Grade (replace) or Append Node Graph (add on top).","Groups: put all clips of one ZEE property in a group. Group Pre-Clip = shared balance, Clip = per-shot fixes, Group Post-Clip = shared look.","Shared Node: right-click a node > Save as Shared Node. Change it once and every clip updates."],
+mac:["Grade one clip, middle-click 5 others.","Grab Still, then Apply Grade to a clip in another timeline.","Group a property and put the look in Group Post-Clip."],
+pro:"PowerGrade albums in the Gallery are shared across projects. Save your house looks there.",
+trap:"Middle-click REPLACES the target's whole grade. Use Append Node Graph to add instead.",
+proof:"A group with a shared look",
+q:[{q:"Grab a still:",o:["Cmd-G","Option-Cmd-G","Shift-G","Option-G"],a:1,w:"Option-Cmd-G. (Option-G adds a polygon-window node!)"},
+{q:"Add a still's nodes WITHOUT wiping the current grade:",o:["Apply Grade","Append Node Graph","Middle-click","Paste Attributes"],a:1,w:"Append Node Graph adds the nodes on top."}]},
+
+/* ───────── RANK 3 · SCIENTIST ───────── */
+{id:"m15",r:3,t:"Color management, done right",page:"Color",min:20,xp:90,
+pb:"Lumetri auto-detects log, applies a LUT, hopes for the best.",
+rs:"Either (a) Project Settings > Color Management > DaVinci YRGB Color Managed, which converts input to the working space automatically, or (b) manual Color Space Transform nodes: first (camera → DaVinci Wide Gamut / DaVinci Intermediate), last (→ Rec.709 / Gamma 2.4).",
+th:["Why bother: every tool behaves the same on Canon, iPhone and GoPro, because all of them live in one working space.","The manual CST “sandwich” teaches you more and keeps your color-grade-skill LUTs predictable.","Social output = Rec.709 Gamma 2.4. Then TEST on your Android. If an export looks brighter or flatter than the viewer, that's a tag/display mismatch, not your grade."],
+mac:["Duplicate a timeline. Grade one copy in Color Managed mode and one with manual CSTs. Compare.","Manual: node 01 CST in (camera → DWG / DaVinci Intermediate, tone mapping None). Last node CST out (DWG/DI → Rec.709 / Gamma 2.4, tone mapping DaVinci).","Save the pair as PowerGrade “CM SANDWICH”."],
+pro:"On Mac, Color Management has “Automatically tag Rec.709 Scene clips as Rec.709-A”. If exports look brighter in QuickTime than in the viewer, try it, then retest on the phone.",
+trap:"A Canon Log→709 LUT PLUS a CST = double conversion, crunchy and over-contrasty. Pick one.",
+proof:"Side-by-side still (RCM vs manual)",
+q:[{q:"Working space for the manual CST sandwich:",o:["Rec.709","DaVinci Wide Gamut / Intermediate","sRGB","Rec.2020 PQ"],a:1,w:"Grade in DWG/DI, output to Rec.709 G2.4."},
+{q:"Camera LUT AND an input CST on the same clip =",o:["Extra accurate","Double conversion","Required on free","HDR"],a:1,w:"Convert once."}]},
+
+{id:"m16",r:3,t:"Your camera family",page:"Color",min:15,xp:70,
+pb:"Drop footage in and grade whatever comes up.",
+rs:"Set the CST input per camera. EOS R Canon Log: Canon Cinema Gamut / Canon Log (check your camera menu). iPhone HDR: Rec.2100 HLG. GoPro / standard picture styles: Rec.709 Gamma 2.4.",
+th:["EOS R in a normal picture style = Rec.709, so no input transform. In Canon Log, CST input = Canon Log, and the gamut you set in camera.","iPhone shoots HDR (HLG) by default. Either CST it in with tone mapping, or turn off HDR Video in the iPhone camera settings for social shoots.","GoPro Flat is still Rec.709-ish. Treat it as Rec.709, it just needs more contrast."],
+mac:["One clip from each camera on a timeline.","Give each its correct CST input. Same CST output on all.","Shot Match the iPhone to the Canon (right-click thumbnail > Shot Match to This Clip), then refine by eye + parade."],
+pro:"Put the input CST in a Group Pre-Clip node per camera group. Set it once per camera, never per clip.",
+trap:"iPhone HDR in an SDR timeline with no tone mapping = blown, neon skin.",
+proof:"3 cameras matched still",
+q:[{q:"Default iPhone HDR video is…",o:["Rec.709","Rec.2100 HLG","Canon Log","S-Log3"],a:1,w:"HLG HDR. Convert with tone mapping, or shoot SDR."},
+{q:"Where to set a per-camera input CST once?",o:["Every clip's node 1","Group Pre-Clip","Timeline node","Deliver"],a:1,w:"Pre-Clip runs before each clip's own grade."}]},
+
+{id:"m17",r:3,t:"Qualifiers (HSL keys)",page:"Color",min:15,xp:70,
+pb:"Lumetri HSL Secondary.",
+rs:"Qualifier palette: eyedrop the thing → key. Shift-H to see it (Highlight). Matte Finesse: Clean Black / Clean White / Blur Radius to clean the key.",
+th:["Always key on a NEW node. A key on your primary node turns it into a secondary.","Skin: eyedrop the cheek, widen hue a little, Clean Black up to kill noise, Blur to soften. Then adjust.","Window pull: qualify luminance only (turn off hue/sat). Grab the brightest values, soften, drop gain."],
+mac:["New node → qualify the agent's skin → Shift-H → clean it.","Push gamma toward the skin line. Check the vectorscope.","Second node: luminance-only key on the window, drop it."],
+pro:"Combine key + window: the qualifier finds the colour, a window limits WHERE (only the face, not the wooden door).",
+trap:"Wood, sand and beige walls key with skin in Dubai interiors. Limit it with a window.",
+proof:"Highlight-mode still of a clean key",
+q:[{q:"See only what your key selects:",o:["Shift-D","Shift-H","Cmd-D","Option-H"],a:1,w:"Shift-H = Highlight mode."},
+{q:"Your skin key also grabs the beige wall. Fix:",o:["More saturation","Add a window to limit it","Bigger blur","Lower pivot"],a:1,w:"Key + window together."}]},
+
+{id:"m18",r:3,t:"Windows + tracking",page:"Color",min:15,xp:70,
+pb:"Lumetri vignette, masks with track forward.",
+rs:"Shortcuts that add a node WITH a window: Option-C circle, Option-Q linear, Option-G polygon, Option-B curve. Tracker palette → Track Forward makes it stick.",
+th:["Free “Relight”: Option-C circle on the face, soft 30–50, gamma up a hair.","Then Option-O makes an Outside node (the inverse of that window). Darken and desaturate the rest. Instant subject separation.","Linear window (Option-Q) on the sky or ceiling: grad filter in post."],
+mac:["Option-C on the agent's face, track forward.","Option-O → background −0.1 exposure, −10 sat.","Option-Q on the ceiling, pull it down slightly."],
+pro:"This is Studio Relight + Magic Mask for free, and colorists did it for 20 years.",
+trap:"Hard window edges show. Always raise softness.",
+proof:"A face-pop before/after",
+q:[{q:"New node with a CIRCULAR window:",o:["Option-C","Option-Q","Option-G","Option-B"],a:0,w:"C = circle, Q = linear, G = polygon, B = curve."},
+{q:"Grade everything OUTSIDE a window:",o:["Option-P","Option-L","Option-O","Option-S"],a:2,w:"Outside node = the inverse of the key."}]},
+
+{id:"m19",r:3,t:"Parallel · Layer · Outside",page:"Color",min:12,xp:60,
+pb:"Stacked effects with blend modes.",
+rs:"Option-P = parallel node (fixes side by side from the same input, blended). Option-L = layer node (the bottom node wins where they overlap). Option-O = outside node.",
+th:["Parallel: skin fix and sky fix both read the same balanced image. Neither affects the other's key.","Layer: like a stack. The lower node takes priority, and the Layer Mixer has composite modes.","Serial is the default. Use parallel when two secondaries must not chain."],
+mac:["Build balance → [parallel: SKIN | SKY] → look.","Swap to a Layer Mixer and compare.","Try a composite mode on the Layer Mixer (right-click it)."],
+pro:"Keys done in parallel stay clean, because each one reads the un-tweaked image.",
+trap:"Two serial secondaries: the second key reads the image the FIRST one already changed. Keys drift.",
+proof:"Tree still with a parallel pair",
+q:[{q:"Two secondaries that must read the SAME input:",o:["Serial","Parallel","Outside","Splitter"],a:1,w:"Parallel nodes share the input."},
+{q:"Add a layer node:",o:["Option-L","Option-P","Shift-L","Cmd-L"],a:0,w:"Option-L."}]},
+
+{id:"m20",r:3,t:"Your LUTs in the tree",page:"Color",min:12,xp:60,
+pb:"Lumetri > Creative > Look dropdown, strength slider.",
+rs:"Put .cube files in the LUT folder (Project Settings > Color Management > Open LUT Folder), click Update Lists, then right-click a node > LUT.",
+th:["Your color-grade skill builds .cube LUTs for a SPECIFIC input space. Put the LUT where the image is in that space.","Rec.709 LUT → after your output CST (or on Rec.709 footage). Log-input LUT → straight on the log, before any CST.","Always give a LUT its own node, then dial its strength with Key Output Gain (Key palette)."],
+mac:["Copy your latest color-grade LUT into the LUT folder, Update Lists.","Apply it on its own node in the right place.","Key Output Gain 1.0 → 0.6: your strength slider."],
+pro:"Balance and exposure BEFORE the LUT node. LUTs clip and can't recover what you feed them badly.",
+trap:"A LUT on log footage that expects Rec.709 = radioactive colours.",
+proof:"Still: LUT 100% vs 60%",
+q:[{q:"A LUT's “strength slider” in Resolve:",o:["Opacity","Key Output Gain","Saturation","Contrast"],a:1,w:"Key palette > Key Output Gain."},
+{q:"Your LUT expects Rec.709 input. Put it…",o:["Before the input CST","After the output CST","On Group Pre-Clip","In Deliver"],a:1,w:"Where the image is Rec.709."}]},
+
+{id:"m21",r:3,t:"What Studio buys you",page:"Decision",min:8,xp:40,
+pb:"Everything's in Creative Cloud anyway.",
+rs:"Studio-only in 21: Magic Mask v2, Relight, Depth Map, Face Refinement, Beauty, Noise Reduction, Sharpen, Film Grain, Film Look Creator, Halation, Dehaze, Lens Blur, Lens Correction, Speed Warp, Super Scale, Smart Reframe, Voice Isolation, Create Subtitles from Audio, AI Animated Subtitles, IntelliScript, IntelliTrack, Multicam SmartSwitch, Audio Assistant, external scripting.",
+th:["Free workarounds: Magic Mask → windows + tracking. Relight → circle window + outside node. Lens Correction → Fusion Lens Distort. Voice Isolation → record cleaner + Dialogue Leveler (free).","No free fix: noise reduction. That one hurts on night ZEE interiors and iPhone low light.","Studio is a one-time licence, not a subscription. Decide after rank 4. You'll know exactly which tool you keep missing."],
+mac:["Write down every time this week you wish you had a Studio tool.","Friday: count. 3+ real hits = worth it for client work."],
+pro:"Studio also unlocks the external scripting API, which means Claude could drive Resolve directly from your Mac. Big for your automation style.",
+trap:"Studio features show in free with a watermark/lock. Don't build a client job on one by accident.",
+proof:"Your Studio-or-not note",
+q:[{q:"Free substitute for Relight:",o:["Dehaze","Circle window + outside node","Film Grain","Smart Reframe"],a:1,w:"Classic colorist trick."},
+{q:"Which has NO good free substitute?",o:["Relight","Noise Reduction","Lens Correction","Vignette"],a:1,w:"NR is Studio only. Light and expose well."}]},
+
+/* ───────── RANK 4 · LOOKSMITH ───────── */
+{id:"m22",r:4,t:"ZEE: bright, clean interiors",page:"Color · ZEE",min:20,xp:100,
+pb:"Lumetri: exposure up, highlights down, whites up, done.",
+rs:"Balance on the white wall (Offset + parade) → airy exposure (Gain, Pivot up) → HDR palette Highlight zone down for windows → luminance qualifier for hot windows → tame orange practicals (Hue vs Sat) → neutral whites check.",
+th:["Luxury interiors sell on clean whites and light. Clients feel “cheap” before they can name it, and it's usually a yellow-green cast.","Mixed light (warm lamps + daylight windows): balance for daylight, then tame the warm practicals with a Hue vs Sat dip on orange.","Verticals: your RF 15-35 at 15 mm bends lines. Free fix is in the next mission (Fusion Lens Distort)."],
+mac:["Pick a ZEE walkthrough clip. Build the 6-node ZEE tree from Recipes.","Check parade on walls, then vectorscope (no stray green).","Grab Still → save as PowerGrade “ZEE CLEAN”."],
+pro:"Gain zone just below clipping on walls (~90 IRE on the waveform). Bright but never blown.",
+trap:"Over-saturated wood floors look orange on phones. Check on your Android before you export.",
+proof:"ZEE CLEAN PowerGrade + before/after",
+q:[{q:"Mixed light (lamp + daylight). Balance for…",o:["The lamp","Daylight, then tame the warm practicals","Average","Skin"],a:1,w:"Daylight dominates in luxury interiors."},
+{q:"“Looks cheap” is usually…",o:["Too sharp","A yellow-green cast in the whites","Too dark","Grain"],a:1,w:"Neutral whites = expensive."}]},
+
+{id:"m23",r:4,t:"ZEE: verticals & steady",page:"Fusion · Edit",min:15,xp:80,
+pb:"Lens Distortion effect + Warp Stabilizer.",
+rs:"Free: Fusion page → MediaIn → Lens Distort → MediaOut to straighten the barrel bend. Inspector > Stabilization (or the Color page Tracker's Stabilizer) for handheld wobble. Inspector Lens Correction is Studio.",
+th:["Shift-Space in Fusion opens Select Tool. Type “Lens” and add it between MediaIn and MediaOut.","Straighten verticals with Lens Distort, then use Inspector Transform (tiny rotation) to level.","Stabilize AFTER any lens fix, and zoom 3–5% to hide edges."],
+mac:["On a 15 mm room shot: Fusion → Lens Distort, fix the door frames.","Back to Edit → Inspector → Stabilization.","Compare before/after on the phone."],
+pro:"Save the Lens Distort setting for 15 mm as a Fusion macro/setting. Reuse it on every ZEE shoot.",
+trap:"Stabilizing a gimbal shot with intended motion makes it float weirdly. Only stabilize the wobble.",
+proof:"Straight-lines before/after",
+q:[{q:"Free fix for 15 mm barrel distortion:",o:["Inspector Lens Correction","Fusion Lens Distort","Dynamic Zoom","Smart Reframe"],a:1,w:"Inspector Lens Correction is Studio only."},
+{q:"Open the Fusion Select Tool dialog:",o:["Shift-Space","Cmd-Space","Tab","Option-Space"],a:0,w:"Shift-Spacebar."}]},
+
+{id:"m24",r:4,t:"Agent talking heads",page:"Color",min:15,xp:80,
+pb:"Lumetri skin tone slider and hope.",
+rs:"Skin on the skin line, presenter popped off the background, and every clip matched to the hero shot: Shot Match + Groups.",
+th:["Hero shot first: grade the best-lit clip perfectly, then match the rest to it.","Face pop: Option-C circle, track, Gamma +0.02. Then Option-O outside, exposure −0.1.","Free skin softening: skin key + Midtone Detail −15 to −30. Not more."],
+mac:["Group all clips of one agent.","Hero grade, then middle-click to the others, then fine-tune each.","Check every face on the vectorscope skin line."],
+pro:"Name the PowerGrade by presenter, e.g. “ZEE AGENT – AHMED”. Reuse it for their next reel in seconds.",
+trap:"Matching skin by eye across a run of reels: your eye drifts. Keep the vectorscope open.",
+proof:"3 clips matched, scopes visible",
+q:[{q:"Grade order for a multi-clip agent reel:",o:["Each clip from scratch","Hero first, then match","Random","LUT only"],a:1,w:"Hero → match → refine."},
+{q:"Free skin softening:",o:["Beauty","Negative Midtone Detail on a skin key","Face Refinement","Film Grain"],a:1,w:"Beauty and Face Refinement are Studio."}]},
+
+{id:"m25",r:4,t:"Dr. Sara: skin & teeth (ethically)",page:"Color · Dr. Sara",min:15,xp:80,
+pb:"Lumetri whites + a mask.",
+rs:"Teeth: a tight qualifier (yellow hue, high luma) limited by a tracked window on the mouth. Saturation −20 to −35%, tiny gain. NEVER pure white.",
+th:["Natural teeth are not 100% white. Over-white reads fake and erodes trust in a dentist.","NEVER alter the result in a before/after or treatment shot. That misleads patients. Grade the overall image only.","Clinic lighting is often cool-green LED. Fix the cast globally first, before any teeth work."],
+mac:["Global balance (kill the green).","Mouth: Option-C + track, qualify yellow → desaturate gently.","Check at 100% zoom AND on your phone."],
+pro:"Keep a “DR SARA SKIN” PowerGrade so carousels and reels feel like one brand.",
+trap:"Desaturating too wide also greys the lips and gums. Limit with the window and keep it subtle.",
+proof:"Subtle teeth before/after (non-clinical shot)",
+q:[{q:"On a before/after treatment shot, you…",o:["Whiten the after","Only grade the whole image consistently","Brighten the before","Add glow"],a:1,w:"Never alter clinical results."},
+{q:"Teeth fix method:",o:["Global saturation −50","Tight qualifier + tracked window, small desat","Gain +20","Beauty"],a:1,w:"Targeted and subtle."}]},
+
+{id:"m26",r:4,t:"ETHRA: luxury product look",page:"Color · ETHRA",min:15,xp:80,
+pb:"Lumetri Creative look + vignette.",
+rs:"Deep, clean blacks; rolled-off highlights on glass; colour separation (warm product, cooler background); controlled saturation.",
+th:["Luxury = restraint. Fewer colours, more contrast in the product, softer everywhere else.","Custom curve: gentle S, top handle pulled down slightly so glass highlights don't clip harshly.","Hue vs Hue / Hue vs Sat: push the background toward one hue family. The product stays the hero colour."],
+mac:["Product node: Option-C on the bottle + track, +contrast, +warmth.","Outside node: −sat, cooler, −exposure.","Curves for the highlight roll-off."],
+pro:"Film Look Creator and Halation are Studio. Free route: curves + a subtle window glow. Watch the 9:16 compression; heavy grain blocks up on IG.",
+trap:"Pushing saturation for “premium” does the opposite. Premium is controlled.",
+proof:"ETHRA LUXE PowerGrade",
+q:[{q:"Luxury grade principle:",o:["More saturation","Restraint and separation","Max contrast everywhere","Heavy grain"],a:1,w:"Control = premium."},
+{q:"Glass highlights clipping harshly: fix with…",o:["Lift","Custom curve roll-off","Offset","Temp"],a:1,w:"Pull the top of the curve."}]},
+
+/* ───────── RANK 5 · COMPOSITOR ───────── */
+{id:"m27",r:5,t:"Fusion for an After Effects brain",page:"Fusion",min:20,xp:100,
+pb:"Layers in a comp, precomps, graph editor, expressions.",
+rs:"Nodes instead of layers. MediaIn → tools → MediaOut. Merge = put a foreground over a background (it's your layer stacking). Spline Editor = Graph Editor. Shift-Space = add any tool.",
+th:["Merge has a yellow BG input and a green FG input. Stack Merges to stack “layers”.","Press 1 or 2 with a node selected to view it in the left or right viewer. Compare any two points in the tree.","Text+, Background, Transform, Merge: 80% of reel motion graphics."],
+mac:["Edit page: select a clip > right-click > New Fusion Clip.","Build: Background → Text+ → Merge over MediaIn → MediaOut.","Keyframe Text+ size, then smooth it in the Spline Editor."],
+pro:"Think of the AE layer panel as reading the node tree from MediaOut backwards.",
+trap:"Forgetting to connect to MediaOut means you see nothing on the Edit page.",
+proof:"A Fusion title animation",
+q:[{q:"AE layer stacking in Fusion is done with…",o:["Merge","Transform","Background","Loader"],a:0,w:"Merge composites FG over BG."},
+{q:"AE Graph Editor = Fusion…",o:["Keyframes panel","Spline Editor","Inspector","Node editor"],a:1,w:"Spline Editor."}]},
+
+{id:"m28",r:5,t:"Pin a price tag to a building",page:"Fusion",min:20,xp:100,
+pb:"Mocha / AE tracker + corner pin.",
+rs:"Fusion Planar Tracker: track a flat surface (building facade, wall, sign), then set it to Corner Pin and feed it your ZEE price card.",
+th:["Planar tracking follows a plane, not points. Perfect for facades in drone and gimbal shots.","If the 15 mm lens bends the plane, put Lens Distort BEFORE the tracker (the manual recommends this).","Hand-drawn polygon = track region. Avoid moving people and reflections."],
+mac:["Fusion clip on a ZEE building push.","Planar Tracker → draw a polygon on the facade → Track.","Corner Pin your price card Text+/image on top."],
+pro:"Price tags pinned in 3D-looking space stop the scroll. Ten times stronger than a flat lower third.",
+trap:"Glass facades with reflections confuse trackers. Choose concrete/frame areas.",
+proof:"A pinned price tag shot",
+q:[{q:"Track a flat facade:",o:["Planar Tracker","Point tracker on Edit","Magic Mask","Stabilizer"],a:0,w:"Planar Tracker in Fusion."},
+{q:"Lens distortion breaking the track: put Lens Distort…",o:["After the tracker","Before the tracker","On Deliver","Nowhere"],a:1,w:"Undistort, then track."}]},
+
+{id:"m29",r:5,t:"Fairlight: reel-ready voice",page:"Fairlight",min:15,xp:90,
+pb:"Essential Sound > Dialogue > Enhance, Loudness auto-match.",
+rs:"Dialogue Leveler (free) rides the levels. EQ: high-pass ~80 Hz. Compressor for punch. Set Target Loudness to −14 LUFS in the Fairlight settings, then mix to the loudness meter. Voice Isolation is Studio.",
+th:["−14 LUFS integrated, peaks under −1 dBTP is the social standard. Resolve defaults to −23 (broadcast), so change it.","Edit page right-click > Normalize Audio Levels gets clips in range fast.","Music under voice: duck 8–12 dB under speech, and bring it back for the hook moments."],
+mac:["Project Settings > Fairlight → Target Loudness Level −14 LUFS.","Voice track: Dialogue Leveler + EQ high-pass + compressor.","Mix to the loudness meter. Export and check on the phone speaker."],
+pro:"Phone speakers have no bass. Check the mix at low volume on the Android. If the words survive, ship it.",
+trap:"Normalizing music and voice to the same level buries the voice.",
+proof:"A −14 LUFS reel mix",
+q:[{q:"Social loudness target:",o:["−23 LUFS","−14 LUFS","−6 LUFS","0 dB"],a:1,w:"−14 LUFS integrated is the common streaming/social target."},
+{q:"Free tool that rides dialogue level:",o:["Voice Isolation","Dialogue Leveler","Audio Assistant","IntelliScript"],a:1,w:"Dialogue Leveler is available on free."}]},
+
+/* ───────── RANK 6 · SPEED DEMON ───────── */
+{id:"m30",r:6,t:"Your house kit",page:"All",min:20,xp:100,
+pb:"Templates, presets, MOGRTs scattered across drives.",
+rs:"Project preset (MODUS 9x16) + Power Bin (MODUS KIT) + PowerGrades (ZEE CLEAN, DR SARA SKIN, ETHRA LUXE, CM SANDWICH) + Deliver preset (IG REEL) + Text+ templates.",
+th:["The kit means a new reel starts at 80% done.","PowerGrade = your grade preset bank. Power Bin = your asset bank. Project preset = your settings bank.","Show Fahad the kit. A shared house style beats individual talent."],
+mac:["Audit: do all five kit parts exist? Make whatever's missing.","Start a fresh project. Time how long until you're cutting.","Under 2 minutes = done."],
+pro:"Export PowerGrades as .drx (right-click still > Export) and back them up with your LUTs.",
+trap:"A kit that lives on one database only dies with that database. Export it.",
+proof:"Kit backup folder",
+q:[{q:"Grade presets that cross projects:",o:["Local album","PowerGrade album","Smart Bin","Timeline"],a:1,w:"PowerGrade albums are global."},
+{q:"Assets in every project:",o:["Power Bin","Smart Bin","Compound clip","Proxy"],a:0,w:"Power Bin."}]},
+
+{id:"m31",r:6,t:"Premiere ⇄ Resolve roundtrip",page:"Media · Deliver",min:20,xp:100,
+pb:"You love Premiere for speed with Fahad. Can't drop it overnight.",
+rs:"Premiere: File > Export > Final Cut Pro XML → Resolve: File > Import > Timeline. Grade. Deliver as Individual clips (with handles), then File > Export > Timeline (FCP 7 XML) back to Premiere.",
+th:["Flatten the Premiere timeline first: no nests, few effects, consistent frame rate. XML carries cuts, not magic.","Resolve's “Premiere XML” render preset sets up individual clips for the trip back.","Your premiere-davinci-roundtrip skill automates this. Ask Pet Claude when you're doing it for real."],
+mac:["Export a ZEE reel as XML from Premiere, import it into Resolve.","Grade it, render with the Premiere XML preset.","Relink in Premiere. Check sync."],
+pro:"Go roundtrip only when Premiere must finish (shared projects with Fahad). Otherwise finish in Resolve; it's faster.",
+trap:"Speed ramps and nested sequences often break in XML. Bake them first.",
+proof:"A roundtripped timeline",
+q:[{q:"Exchange format for Premiere ⇄ Resolve:",o:["AAF only","FCP XML","EDL only","DRP"],a:1,w:"FCP 7 XML is the common path."},
+{q:"Render for return to Premiere as…",o:["Single clip","Individual clips","Proxy","Still"],a:1,w:"Individual clips with handles."}]},
+
+{id:"m32",r:6,t:"Photo page (new in 21)",page:"Photo",min:15,xp:70,
+pb:"Lightroom Classic for ZEE property stills.",
+rs:"The Photo page: albums, ratings, tethered capture, and the full Resolve grading toolset for stills. Quick Export out.",
+th:["Same PowerGrades on stills and reels means the ZEE listing photos match the reel exactly.","Tethered capture: shoot the EOS R straight into Resolve on interiors.","Your hdr-way 2-shot blend still comes first, then grade the result here."],
+mac:["Import 10 ZEE stills to a Photo album.","Apply the ZEE CLEAN PowerGrade, tweak per still.","Quick Export JPEGs."],
+pro:"One look across stills + video = a brand. Clients notice consistency before they notice anything else.",
+trap:"Don't move the whole photo archive yet. Pilot one property first.",
+proof:"10 graded stills",
+q:[{q:"New page in Resolve 21 for stills:",o:["Cut","Photo","Media","Deliver"],a:1,w:"The Photo page."},
+{q:"Why grade stills in Resolve?",o:["Faster export","Same PowerGrades = stills match reels","Better RAW","Smaller files"],a:1,w:"Brand consistency."}]},
+
+{id:"m33",r:6,t:"Automation (Claude ⇄ Resolve)",page:"Workspace",min:15,xp:80,
+pb:"Your Premiere CEP bridge + ExtendScript.",
+rs:"Resolve has a Python/Lua scripting API. Free: run scripts from Workspace > Console and the Scripts menu. Studio: external scripting, so Claude could drive Resolve from Terminal.",
+th:["The docs live in /Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting on your Mac.","Ideas: auto-build timelines from a folder, apply PowerGrades by clip name, batch renders with your naming rule.","On free, Claude writes the script and you run it from the Scripts menu. Still huge."],
+mac:["Workspace > Console → try a one-line Python print of the project name.","Ask Pet Claude to write a script that adds a marker every 2 s (beat grid)."],
+pro:"Same philosophy as your Premiere bridge: Claude writes it, Resolve runs it.",
+trap:"Scripts can't undo cleanly. Duplicate the timeline before running anything new.",
+proof:"One working script",
+q:[{q:"External scripting (from Terminal) needs…",o:["Free","Studio","Fusion only","Nothing"],a:1,w:"External scripting is Studio only."},
+{q:"On free, run scripts from…",o:["Workspace > Console / Scripts menu","Deliver","Fairlight","Media page"],a:0,w:"Inside Resolve."}]},
+
+/* ───────── RANK 7 · LEGEND ───────── */
+{id:"b1",r:7,t:"BOSS: ZEE reel, 45 minutes",page:"Everything",min:45,xp:200,boss:1,
+pb:"You'd do this in Premiere in an hour.",
+rs:"Raw ZEE agent + walkthrough footage → cut, grade (ZEE CLEAN + agent), captions, −14 LUFS, IG export. 45 minutes, all in Resolve.",
+th:["Kit first. Cut page for selects. Edit for polish. Grade with groups. Fairlight preset. Deliver preset.","Start the timer when you open the project. Stop it when the render finishes."],
+mac:["Timer on.","Ship it to proofs/ named ZEE_resolve-boss_v1.mp4.","Ask Pet Claude to /pet-audit it."],
+pro:"If you beat 45, next time try 30.",trap:"Skipping the audit. Legends check their own work.",proof:"ZEE_resolve-boss_v1.mp4 + time",
+q:[{q:"First thing in a timed job:",o:["Grade","Load the kit / project preset","Captions","Export"],a:1,w:"Setup wins time."}]},
+{id:"b2",r:7,t:"BOSS: Blind camera match",page:"Color",min:30,xp:180,boss:1,
+pb:"—",rs:"Match iPhone B-cam to Canon A-cam on the same scene until Fahad can't tell which is which.",
+th:["Input CSTs → Shot Match → parade + vectorscope → skin line.","Then the blind test: show Fahad 6 shuffled stills."],
+mac:["Grade, export 6 stills, ask Fahad.","He guesses ≤ 50% = you win."],
+pro:"Match the blacks first, then the whites, then the skin.",trap:"Matching on a calibrated Mac and forgetting the phone.",proof:"6 stills + Fahad's guesses",
+q:[{q:"Match order:",o:["Skin, whites, blacks","Blacks, whites, skin","Saturation first","LUT first"],a:1,w:"Range first, then colour."}]},
+{id:"b3",r:7,t:"BOSS: Steal a look",page:"Color",min:30,xp:180,boss:1,
+pb:"—",rs:"Pick a reel/film frame you love. Recreate its look on your footage from scratch (no LUT), and save it as a PowerGrade.",
+th:["Analyse the reference in the scopes: where are the blacks? What hue are the highlights? How saturated is the skin?","Rebuild it node by node: contrast, split-tone, saturation, then texture."],
+mac:["Import the reference still into the Gallery, wipe-compare.","Save the PowerGrade “STOLEN 01”."],
+pro:"A reference wipe on the viewer is how pros match a look.",trap:"Copying the colour but not the contrast. Contrast is 70% of a look.",proof:"Side-by-side still",
+q:[{q:"Most of a “look” is…",o:["Hue","Contrast","Grain","LUT name"],a:1,w:"Contrast shape first."}]},
+{id:"b4",r:7,t:"BOSS: Teach Fahad",page:"Team",min:30,xp:200,boss:1,
+pb:"—",rs:"Teach Fahad missions 11 + 12 in 30 minutes. If he can build a 4-node balanced grade alone, you're a legend. Teaching is mastery.",
+th:["Use your own words. No YouTube.","Give him the House Tree recipe card."],
+mac:["30 min session.","He grades one ZEE clip solo."],
+pro:"If you can't explain it simply, find the gap. That's your next mission.",trap:"Grabbing the mouse. Hands off.",proof:"Fahad's solo grade",
+q:[{q:"Best proof you've mastered something:",o:["Watching more tutorials","Teaching it","Buying Studio","More presets"],a:1,w:"Teach it."}]},
+{id:"b5",r:7,t:"BOSS: Farjad-proof review pack",page:"Deliver",min:20,xp:150,boss:1,
+pb:"Export, WhatsApp, wait for notes.",
+rs:"Render a review copy with Data Burn-In (timecode + version name), markers for points you want feedback on, and a clean final in parallel.",
+th:["Workspace > Data Burn-In: timecode, clip name, custom text “v1 – for review”.","Feedback lands on exact timecodes, so you fix faster with zero guessing."],
+mac:["Set up Data Burn-In.","Render a review + clean final from the same timeline.","Reply to notes with /pet-brief."],
+pro:"Never send a final without burn-in for review. It saves one feedback round every time.",trap:"Burn-in left on in the final render. Check twice.",proof:"Review render with burn-in",
+q:[{q:"Timecode on a review render:",o:["Text+","Data Burn-In","Subtitle","Marker"],a:1,w:"Workspace > Data Burn-In."}]}
+];
+
+/* Premiere / After Effects / Lightroom → Resolve */
+const TR = [
+["Project panel / bins","Media Pool (bins, Smart Bins, Power Bins)",""],
+["Sequence","Timeline",""],
+["Nested sequence","Compound Clip (Clip > New Compound Clip)",""],
+["Razor (C) / Add Edit Cmd-K","Blade mode B / Split Clips Cmd-\\",""],
+["Ripple Edit tool","Trim mode (T)",""],
+["Q / W ripple to playhead","Trim mode + Shift-[ / Shift-]",""],
+["Track Select Forward (A)","Option-Y (select clips forward, all tracks)",""],
+["Snap (S)","Snapping (N)",""],
+["Link / unlink","Linked Selection toggle Cmd-Shift-L",""],
+["Markers (M)","Markers (M)",""],
+["Speed/Duration","Right-click > Change Clip Speed",""],
+["Time Remapping","Retime Controls Cmd-R / Retime Curve",""],
+["Optical Flow","Retime Process: Optical Flow (free) · Speed Warp","S"],
+["Lumetri Basic Correction","Color page Primaries (wheels, Temp/Tint, Contrast)",""],
+["Lumetri Curves / Hue Sat curves","Curves palette: Custom, Hue vs Hue/Sat/Lum, Lum vs Sat",""],
+["Lumetri HSL Secondary","Qualifier (HSL) on its own node",""],
+["Lumetri Creative > Look","LUT on its own node (right-click node > LUT)",""],
+["Look intensity slider","Key Output Gain (Key palette)",""],
+["Color Match","Shot Match (thumbnail right-click)",""],
+["Lumetri Vignette","Circle window (Option-C) + Outside node (Option-O)",""],
+["Lumetri Scopes","Workspace > Video Scopes",""],
+["Adjustment layer","Adjustment Clip · or Group / Timeline grades",""],
+["Copy/paste effects","Copy + Paste Attributes (Option-V) · middle-click grade",""],
+["Essential Graphics / MOGRT","Text+ / Fusion Titles & templates",""],
+["Speech to Text captions","Import SRT (free) · Create Subtitles from Audio","S"],
+["Text-based editing","IntelliScript","S"],
+["Auto Reframe","Smart Reframe","S"],
+["Warp Stabilizer","Inspector > Stabilization / Color Tracker Stabilizer",""],
+["Lens Distortion effect","Fusion Lens Distort (free) · Inspector Lens Correction","S"],
+["Mask + track","Power Window + Tracker (Track Forward)",""],
+["Roto Brush (AE)","Magic Mask · free: windows + Fusion polygon roto","S"],
+["Ultra Key","Qualifier / 3D Keyer · Delta Keyer in Fusion",""],
+["Essential Sound > Dialogue","Dialogue Leveler (free) · Voice Isolation","S"],
+["Loudness Radar / auto-match","Fairlight loudness meter, Target −14 LUFS · Normalize Audio Levels",""],
+["Audio Track Mixer","Fairlight mixer",""],
+["Export Media / Media Encoder","Deliver page + Render Queue · Quick Export",""],
+["Proxies","Generate Proxy Media · Proxy Generator Lite app",""],
+["Render In to Out (preview)","Render Cache: Smart",""],
+["Project Manager / Collect files","File > Media Management",""],
+["Scene Edit Detection","Scene Cut Detection (Media page)",""],
+["Multicam","Multicam clip (free) · SmartSwitch","S"],
+["AE Composition","Fusion Clip / Fusion composition",""],
+["AE layer stack","Node tree: Merge = FG over BG",""],
+["AE Precomp","Fusion: group / Macro",""],
+["AE Graph Editor","Fusion Spline Editor",""],
+["AE Null","Transform node",""],
+["AE Expressions","Fusion Expressions & Modifiers",""],
+["Mocha / corner pin","Fusion Planar Tracker → Corner Pin",""],
+["AE Glow / grain / film look","Film Look Creator · Halation · Film Grain","S"],
+["Lightroom Classic","Photo page (new in 21)",""],
+["Lightroom presets","PowerGrades (Gallery)",""],
+["Premiere keyboard","Keyboard Customization > Premiere Pro preset",""],
+["ExtendScript / CEP bridge","Resolve Python/Lua API (external = Studio)","S"]
+];
+
+/* Flashcards (spaced repetition) */
+const FC = [
+["Add serial node AFTER current","Option-S"],["Add serial node BEFORE current","Shift-S"],["Add parallel node","Option-P"],["Add layer node","Option-L"],["Add outside node","Option-O"],
+["Node + circular window","Option-C"],["Node + linear window","Option-Q"],["Node + polygon window","Option-G"],["Node + curve window","Option-B"],
+["Enable/disable selected node","Cmd-D (on Color)"],["Bypass all grades & effects","Shift-D"],["Highlight (see the key)","Shift-H"],["Grab Still","Option-Cmd-G"],
+["Paste Attributes","Option-V"],["Split clips at playhead (default keymap)","Cmd-\\"],["Selection / Trim / Blade modes","A / T / B"],["Snapping toggle","N"],["Dynamic Trim toggle","W"],
+["Linked selection toggle","Cmd-Shift-L"],["Select clips forward, all tracks","Option-Y"],["Ripple start/end to playhead","Trim mode + Shift-[ / Shift-]"],["Retime Controls (Edit)","Cmd-R"],
+["Fusion: add any tool","Shift-Space"],["Fusion: view node in left/right viewer","1 / 2"],["Cinema / full-screen viewer","Cmd-F"],["Enhanced viewer","Option-F"],["Fit image to viewer","Shift-Z"],
+["Copy grade to a clip on Color","Middle-click its thumbnail"],["Merge inputs","Yellow = BG, Green = FG"],["Social loudness target","−14 LUFS, peaks < −1 dBTP"],["Resolve default loudness target","−23 LUFS (change it!)"],
+["Working space for manual CM","DaVinci Wide Gamut / DaVinci Intermediate"],["Social output space","Rec.709 / Gamma 2.4"],["iPhone default HDR","Rec.2100 HLG"],["LUT strength slider","Key Output Gain"],
+["Shared preset grades across projects","PowerGrade album"],["Assets in every project","Power Bin"],["Fill 9:16 with 16:9 clips","Image Scaling: Scale full frame with crop"],["Vertical timeline","Tick Use vertical resolution"],
+["Free substitute for Relight","Circle window + Outside node"],["Free fix for 15 mm verticals","Fusion Lens Distort"],["Push wheel to remove orange","Toward blue"],["Wheel that moves EVERYTHING","Offset"],
+["Two secondaries reading same input","Parallel node"],["Add a still's grade without wiping","Append Node Graph"],["Review timecode on render","Workspace > Data Burn-In"]
+];
+
+/* Node-order puzzles */
+const PZ = [
+{t:"Canon Log interior, manual color management",n:["CST IN · Canon Log → DWG/DI","BALANCE · Offset","EXPOSURE · Contrast/Pivot","WINDOWS · HDR Highlight","LOOK","CST OUT · → Rec.709 G2.4"],w:"Transform in first, then fix (balance → exposure → secondaries), then look, then transform out last."},
+{t:"Your color-grade .cube (expects Rec.709) on Canon Log",n:["CST IN · Canon Log → DWG/DI","BALANCE","EXPOSURE","CST OUT · → Rec.709 G2.4","LUT · your .cube","TRIM · final sat/contrast"],w:"The LUT expects Rec.709, so it goes after the output CST. A trim node after it lets you fine-tune."},
+{t:"iPhone HDR clip into an SDR reel",n:["CST IN · Rec.2100 HLG → DWG/DI (tone map)","BALANCE","EXPOSURE","SKIN · qualifier","LOOK","CST OUT · → Rec.709 G2.4"],w:"HLG has to be tone-mapped into the working space before anything else."},
+{t:"ZEE agent talking head (Rec.709 footage)",n:["BALANCE","EXPOSURE","SKIN · qualifier + window","FACE POP · circle window","BACKGROUND · outside node","LOOK"],w:"Primary fixes first, then secondaries on the person, then background, then the look."},
+{t:"Dr. Sara smile shot",n:["BALANCE · kill green LED","EXPOSURE","SKIN","TEETH · qualifier + tracked window","LOOK · DR SARA SKIN"],w:"Global cast first. A teeth key on a green image would read the wrong hue."}
+];
+
+/* Recipes */
+const RC = [
+{t:"HOUSE TREE",tag:"Every job",n:["CST IN","BALANCE","EXPOSURE","SAT/DETAIL","SKIN ∥ SKY","WINDOWS","LOOK","CST OUT"],
+b:["CST IN: camera → DaVinci Wide Gamut / DaVinci Intermediate (tone map off). Skip for Rec.709 footage in a 709 workflow.","BALANCE: Offset + Temp/Tint using the parade on neutrals.","EXPOSURE: Contrast + Pivot, Gain for airiness.","SAT/DETAIL: Saturation, Midtone Detail (free “clarity”).","SKIN ∥ SKY: two parallel secondaries (Option-P) reading the same input.","WINDOWS: circle (Option-C) face pop / linear (Option-Q) ceiling.","LOOK: your LUT or creative curve; strength = Key Output Gain.","CST OUT: DWG/DI → Rec.709 / Gamma 2.4, tone mapping DaVinci.","Save as PowerGrade “SHIBILI HOUSE”."]},
+{t:"ZEE CLEAN",tag:"ZEE interiors",n:["BALANCE","AIRY","HDR WIN","WIN KEY","PRACTICALS","CHECK"],
+b:["BALANCE: Offset on the white wall until the R, G and B parade line up.","AIRY: Gain up so walls sit ~85–90 on the waveform; raise Pivot slightly.","HDR WIN: HDR palette Highlight zone exposure −0.5 to −1, slightly cool.","WIN KEY: luminance-only qualifier on the brightest windows + window shape; Gain down.","PRACTICALS: Hue vs Sat, dip orange −20% to calm warm lamps.","CHECK: vectorscope (no green drift), floors not orange on your phone.","Before grading: Fusion Lens Distort for 15 mm verticals."]},
+{t:"AGENT POP",tag:"ZEE presenters",n:["BALANCE","EXPOSURE","SKIN","FACE ◯","OUTSIDE","LOOK"],
+b:["SKIN: qualifier on the cheek, Clean Black up, Blur 0.3–0.5, gamma toward the skin line.","Soften: Midtone Detail −15 to −30 on the skin key only.","FACE ◯: Option-C, soft 40, track forward, Gamma +0.02.","OUTSIDE: Option-O on the face node → exposure −0.1, sat −10.","Match other clips with Shot Match, then the vectorscope."]},
+{t:"DR SARA SMILE",tag:"Dentist",n:["BALANCE","EXPOSURE","SKIN","TEETH","LOOK"],
+b:["BALANCE: clinics are green-ish LED. Neutralize globally first.","TEETH: Option-C on the mouth + track → qualifier tight on yellow / high luma → Sat −20 to −35%, Gain +0.02.","NEVER pure white. NEVER alter before/after treatment results.","Check in Highlight (Shift-H) that lips and gums aren't in the key."]},
+{t:"ETHRA LUXE",tag:"Perfume / product",n:["BALANCE","CURVE","PRODUCT ◯","OUTSIDE","SEPARATE","GLOW"],
+b:["CURVE: gentle S; pull the top handle down for a soft highlight roll-off on glass.","PRODUCT ◯: window on the bottle + track; +contrast, slightly warm.","OUTSIDE: −exposure, −sat, cooler.","SEPARATE: Hue vs Hue, nudge the background to one hue family.","GLOW: subtle soft window bloom (free). Film Look Creator / Halation are Studio.","Restraint = premium."]},
+{t:"IG REEL EXPORT",tag:"Deliver preset",n:["MP4","H.264","1080×1920","fps = TL","16–25 Mb/s","AAC"],
+b:["Format MP4, Codec H.264, Resolution 1080×1920, frame rate = timeline.","Quality: Restrict to ~16,000–25,000 Kb/s.","Audio: AAC, Fairlight target −14 LUFS before render.","Render: Single clip. Name CLIENT_job_vN.mp4. Never overwrite.","Save as preset “IG REEL 9x16”."]}
+];
+
+</script>
+<script>
+"use strict";
+const KEY="dvlegend.v1";
+const D0={xp:0,done:{},cks:{},qz:{},st:{n:0,last:""},fc:{},best:{},gm:{},day:{d:"",xp:0}};
+let S;try{S=Object.assign({},D0,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},D0)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayNum=s=>Math.round(new Date(s+"T12:00:00").getTime()/864e5);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tab="today";
+
+function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r.xp)i=k});return i}
+function addXP(n,why){
+  S.xp+=n;const t=today();
+  if(S.day.d!==t)S.day={d:t,xp:0};S.day.xp+=n;
+  if(S.st.last!==t){S.st.n=(S.st.last&&dayNum(t)-dayNum(S.st.last)===1)?S.st.n+1:1;S.st.last=t}
+  const before=rankOf(S.xp-n),after=rankOf(S.xp);save();head();
+  toast(after>before?"RANK UP → "+RANKS[after].n:"+"+n+" XP"+(why?" · "+why:""));
+}
+function toast(m){const el=document.createElement("div");el.className="toast";el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),1800)}
+function head(){
+  const r=rankOf(S.xp),cur=RANKS[r],nx=RANKS[r+1];
+  $("#rk").textContent=cur.n;
+  const pct=nx?Math.min(1,(S.xp-cur.xp)/(nx.xp-cur.xp)):1;
+  $("#tl .fill").style.width=(pct*100)+"%";$("#tl .ph").style.left="calc("+(pct*100)+"% - 1px)";
+  $("#tl .tc").textContent=S.xp+(nx?" / "+nx.xp+" XP → "+nx.n:" XP · MAX");
+}
+const nextM=()=>M.find(m=>!S.done[m.id]);
+const streakLive=()=>{if(!S.st.last)return 0;const g=dayNum(today())-dayNum(S.st.last);return g<=1?S.st.n:0};
+const dueCards=()=>{const t=dayNum(today());return FC.map((c,i)=>i).filter(i=>{const s=S.fc[i];return !s||s.due<=t})};
+
+/* ICONS */
+const IC={today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+path:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h5.5"/></svg>',
+dojo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="10" r="5"/><circle cx="15" cy="10" r="5"/><circle cx="12" cy="15" r="5"/></svg>',
+look:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+rec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="5" height="6" rx="1.5"/><rect x="9.5" y="9" width="5" height="6" rx="1.5"/><rect x="17" y="9" width="5" height="6" rx="1.5"/><path d="M7 12h2.5M14.5 12H17"/></svg>'};
+const TABS=[["today","TODAY"],["path","PATH"],["dojo","DOJO"],["look","LOOKUP"],["rec","RECIPES"]];
+function navR(){$("#nav").innerHTML=TABS.map(([k,l])=>'<button data-a="tab" data-v="'+k+'" class="'+(tab===k?"on":"")+'">'+IC[k]+l+'</button>').join("")}
+
+/* VIEWS */
+function vToday(){
+  const n=nextM(),r=rankOf(S.xp),due=dueCards().length,dx=S.day.d===today()?S.day.xp:0,done=Object.keys(S.done).length;
+  const h=new Date().getHours(),gr=h<12?"Morning":h<17?"Afternoon":"Evening";
+  return '<p class="sub mono small">'+gr.toUpperCase()+' · RESOLVE 21 FREE</p><h1>Shibili.</h1><p class="sub">'+(done?"Mission "+(done+1)+" of "+M.length+". "+RANKS[r].sub+".":"Forget tutorials. Every mission uses your footage, your clients, your Premiere brain.")+'</p>'+
+  '<div class="grid3" style="margin-top:14px"><div class="stat"><b class="streak">'+streakLive()+'</b><span>day streak</span></div><div class="stat"><b>'+dx+'</b><span>XP today</span></div><div class="stat"><b>'+done+'/'+M.length+'</b><span>missions</span></div></div>'+
+  '<h2>Today\'s 20 minutes</h2>'+
+  (n?'<div class="card hero tap" data-a="open" data-v="'+n.id+'"><span class="chip">1 · AT THE MAC</span><span class="chip">'+n.min+' MIN</span><span class="chip">+'+n.xp+' XP</span>'+(n.boss?'<span class="chip boss">BOSS</span>':'')+'<h3 style="margin-top:6px">'+esc(n.t)+'</h3><p class="sub small">'+esc(n.rs.slice(0,120))+'…</p></div>':'<div class="card hero"><h3>All missions cleared. You\'re a Legend.</h3><p class="sub">Keep the Dojo streak alive and teach Fahad.</p></div>')+
+  '<div class="card tap" data-a="game" data-v="flash"><span class="chip">2 · ANYWHERE</span><h3>Flash '+Math.min(due,10)+'</h3><p class="sub small">'+due+' shortcut cards due. Spaced repetition: miss one and it comes back tomorrow.</p></div>'+
+  '<div class="card tap" data-a="game" data-v="cast"><span class="chip">3 · EYE TRAINING</span><h3>Cast Hunter</h3><p class="sub small">Neutralize a ZEE-style frame with Lift/Gamma/Gain wheels, reading a live RGB parade. Best: '+(S.best.cast?S.best.cast+"s":"—")+'</p></div>'+
+  '<h2>Rules of this dojo</h2><div class="card small"><ul class="th"><li><b>Do, then read.</b> Pocket theory is 3 minutes. Everything else happens at the Mac.</li><li><b>Proofs go in</b> <span class="mono">~/Claude/Projects/davinci-legend/proofs/</span>. Ask Pet Claude to /pet-audit them.</li><li><b><span class="studio">STUDIO</span> means not on your free version.</b> Every mission gives the free move.</li><li><b>Real jobs beat drills.</b> Next ZEE reel: grade it here.</li></ul></div>';
+}
+function vPath(){
+  let o='<h1>The Path</h1><p class="sub">Eight ranks from Premiere guy to Legend. Do them in order, or jump ahead when a client job needs it.</p>';
+  const nx=nextM();
+  RANKS.forEach((rk,ri)=>{
+    const ms=M.filter(m=>m.r===ri),dn=ms.filter(m=>S.done[m.id]).length;
+    o+='<div class="rankhead"><b>'+ri+' · '+rk.n+'</b><span>'+dn+'/'+ms.length+' · '+rk.xp+' XP</span></div><p class="sub small" style="margin:0 0 4px">'+rk.sub+'</p>';
+    ms.forEach(m=>{const ok=S.done[m.id],isn=nx&&nx.id===m.id;
+      o+='<div class="card tap" data-a="open" data-v="'+m.id+'"><div class="mi"><div class="dot '+(ok?"ok":isn?"nx":"")+'">'+(ok?"✓":m.id.toUpperCase())+'</div><div class="t"><h3>'+esc(m.t)+'</h3><small>'+esc(m.page)+' · '+m.min+' min · +'+m.xp+' XP'+(m.boss?' · BOSS':'')+'</small></div></div></div>'});
+  });
+  return o;
+}
+function vDojo(){
+  return '<h1>Dojo</h1><p class="sub">Train on the metro, in the car, before a shoot. Works offline.</p>'+
+  '<div class="card hero tap" data-a="game" data-v="cast"><span class="chip">EYE</span><h3>Cast Hunter</h3><p class="sub small">A colour cast hits Lift, Gamma or Gain. Drag the wheels the way you would in Resolve until the grey chart is neutral on the parade.</p></div>'+
+  '<div class="card tap" data-a="game" data-v="pz"><span class="chip">LOGIC</span><h3>Node Order</h3><p class="sub small">Build the tree in the right order: CSTs, LUTs, secondaries. '+PZ.length+' real scenarios from your jobs.</p></div>'+
+  '<div class="card tap" data-a="game" data-v="flash"><span class="chip">MEMORY</span><h3>Flashcards</h3><p class="sub small">'+FC.length+' shortcuts and facts, verified against the Resolve 21 manual. '+dueCards().length+' due now.</p></div>'+
+  '<div class="card tap" data-a="game" data-v="blitz"><span class="chip">SPEED</span><h3>60-second Blitz</h3><p class="sub small">Questions from every mission, against the clock. Best: '+(S.best.blitz||0)+'</p></div>';
+}
+let lq="";
+function vLook(){
+  return '<h1>Lookup</h1><p class="sub">“How do I do the Premiere thing in Resolve?” Type the Premiere or AE word.</p><div style="margin:14px 0"><input type="search" id="q" placeholder="e.g. warp, nest, lumetri, roto…" value="'+esc(lq)+'" autocomplete="off"></div><div id="tl2">'+trList()+'</div>';
+}
+function trList(){const q=lq.toLowerCase().trim();const L=TR.filter(t=>!q||(t[0]+" "+t[1]).toLowerCase().includes(q));
+  return L.length?L.map(t=>'<div class="tr"><div class="a">'+esc(t[0])+'</div><div class="b">'+esc(t[1])+(t[2]?'<span class="studio">STUDIO</span>':'')+'</div></div>').join(""):'<p class="muted">Nothing yet. Ask Pet Claude and add it.</p>'}
+function vRec(){
+  return '<h1>Recipes</h1><p class="sub">Node trees you build once, save as PowerGrades, and reuse forever.</p>'+RC.map(r=>'<div class="card"><span class="chip">'+esc(r.tag)+'</span><h3>'+esc(r.t)+'</h3><div class="nodes">'+r.n.map((x,i)=>'<div class="node"><i>'+String(i+1).padStart(2,"0")+'</i>'+esc(x)+'</div>').join("")+'</div><ul class="th small">'+r.b.map(b=>'<li>'+esc(b)+'</li>').join("")+'</ul></div>').join("");
+}
+function render(){navR();head();const V={today:vToday,path:vPath,dojo:vDojo,look:vLook,rec:vRec}[tab];$("#app").innerHTML=V();window.scrollTo(0,0);
+  if(tab==="look"){const i=$("#q");i.addEventListener("input",()=>{lq=i.value;$("#tl2").innerHTML=trList()})}}
+
+/* MISSION SHEET */
+function openSheet(html){$("#sheet").innerHTML='<div class="sheet"><div class="bar"><span class="brand">DAVINCI<b>//</b>LEGEND</span><button class="x" data-a="close">×</button></div><main>'+html+'</main></div>';document.body.style.overflow="hidden"}
+function closeSheet(){stopGames();$("#sheet").innerHTML="";document.body.style.overflow="";render()}
+function mission(id){
+  const m=M.find(x=>x.id===id),ck=S.cks[id]||[],qa=S.qz[id]||{};
+  const allQ=m.q.every((q,i)=>qa[i]===q.a);
+  let o='<span class="chip">RANK '+m.r+' · '+RANKS[m.r].n+'</span><span class="chip">'+esc(m.page)+'</span><span class="chip">'+m.min+' MIN</span>'+(m.boss?'<span class="chip boss">BOSS</span>':'')+(S.done[id]?'<span class="chip done">CLEARED</span>':'')+
+  '<h1 style="margin-top:8px">'+esc(m.t)+'</h1>'+
+  '<div class="vs" style="margin-top:12px"><div class="pr"><span class="lbl">PREMIERE BRAIN SAYS</span>'+esc(m.pb)+'</div><div class="dv"><span class="lbl">RESOLVE SAYS</span>'+esc(m.rs)+'</div></div>'+
+  '<h2>Pocket theory · 3 min</h2><div class="card"><ul class="th">'+m.th.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></div>'+
+  '<h2>At the Mac</h2><div class="card">'+m.mac.map((t,i)=>'<div class="ck '+(ck[i]?"on":"")+'" data-a="ck" data-v="'+id+'" data-i="'+i+'"><div class="box">'+(ck[i]?"✓":"")+'</div><span>'+esc(t)+'</span></div>').join("")+'</div>'+
+  '<div class="tip"><span class="lbl" style="color:var(--ac2)">PRO MOVE</span>'+esc(m.pro)+'</div><div class="tip trap"><span class="lbl" style="color:var(--r)">TRAP</span>'+esc(m.trap)+'</div>'+
+  '<div class="tip" style="border-color:var(--g)"><span class="lbl" style="color:var(--g)">PROOF</span>'+esc(m.proof)+' → <span class="mono small">proofs/</span></div>'+
+  '<h2>Check yourself</h2>'+m.q.map((q,qi)=>{const ans=qa[qi];return '<div class="q"><b>'+esc(q.q)+'</b>'+q.o.map((op,oi)=>{let c="";if(ans!==undefined){if(oi===q.a)c="right";else if(oi===ans)c="wrong"}return '<button class="opt '+c+'" data-a="ans" data-v="'+id+'" data-q="'+qi+'" data-o="'+oi+'">'+esc(op)+'</button>'}).join("")+(ans!==undefined?'<div class="why">'+(ans===q.a?"✓ ":"✗ ")+esc(q.w)+'</div>':'')+'</div>'}).join("")+
+  '<div style="margin-top:18px">'+(S.done[id]?'<button class="btn ghost full" data-a="close">Cleared. Back to the Path</button>':'<button class="btn full" data-a="clear" data-v="'+id+'" '+(allQ?"":"disabled")+'>'+(allQ?"Clear mission · +"+m.xp+" XP":"Answer the checks correctly to clear")+'</button>')+'</div>';
+  openSheet(o);
+}
+
+/* ─── CAST HUNTER ─── */
+const W=144,H=256;let CH=null,raf=0;
+const ANG={r:103,g:241,b:347};
+function wheelVec(p,k){const m=Math.min(1,Math.hypot(p[0],p[1])),t=Math.atan2(p[1],p[0]);return ["r","g","b"].map(c=>m*k*Math.cos(t-ANG[c]*Math.PI/180))}
+function buildScene(){
+  const R=new Float32Array(W*H),G=new Float32Array(W*H),B=new Float32Array(W*H),N=new Uint8Array(W*H);
+  const set=(i,r,g,b,n)=>{R[i]=r;G[i]=g;B[i]=b;N[i]=n||0};
+  const chart=[.05,.18,.33,.5,.7,.9];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,u=x/W,v=y/H;
+    let w=.62-.2*v;set(i,w,w,w,0);
+    if(u>.07&&u<.47&&v>.07&&v<.43){const fr=(Math.abs(u-.27)<.012||Math.abs(v-.25)<.008);const s=fr?.22:.93+.05*(1-v);set(i,s,s,s,0)}
+    if(v>.7){const f=.3-.15*(v-.7)/.3;set(i,f*1.08,f*.95,f*.82,0)}
+    if(u>.52&&u<.96&&v>.55&&v<.71){set(i,.16,.33,.36,0)}
+    const dx=(u-.72)/.085,dy=(v-.34)/.05;if(dx*dx+dy*dy<1)set(i,.8,.58,.45,0);
+    if(u>.63&&u<.81&&v>.395&&v<.56)set(i,.12,.12,.14,0);
+    const px=(u-.18)/.09,py=(v-.6)/.05;if(px*px+py*py<1)set(i,.2,.45,.17,0);
+    if(v>.79&&v<.88&&u>.06&&u<.94){const k=Math.floor((u-.06)/.88*6);const g=chart[k],e=((u-.06)/.88*6)%1;if(e>.08&&e<.92)set(i,g,g,g,k+1);else set(i,.02,.02,.02,0)}
+  }
+  return {R,G,B,N,chart};
+}
+function gradeCh(x,L,Gm,Hn){let y=x*(1+Hn)+L*(1-x);y=y<0?0:y>1?1:y;return Math.pow(y,Math.exp(-Gm*2.2))}
+function castNew(level){
+  const rng=["L","G","H"],pick=level==="easy"?[rng[Math.floor(Math.random()*3)]]:rng.filter(()=>Math.random()<.7);if(!pick.length)pick.push("G");
+  const cast={L:[0,0,0],G:[0,0,0],H:[0,0,0]};
+  CH.castP={};pick.forEach(k=>{const t=Math.random()*Math.PI*2,m=.45+Math.random()*.45;CH.castP[k]=[Math.cos(t)*m,Math.sin(t)*m];cast[k]=wheelVec(CH.castP[k],K[k])});
+  CH.cast=cast;CH.pick=pick;CH.u={L:[0,0],G:[0,0],H:[0,0]};CH.t0=Date.now();CH.won=false;CH.revealed=false;
+}
+const K={L:.16,G:.16,H:.2};
+function castErr(tot){let e=0;CH.sc.chart.forEach(g=>{const v=[0,1,2].map(c=>gradeCh(g,tot.L[c],tot.G[c],tot.H[c]));e+=Math.max(...v)-Math.min(...v)});return e/CH.sc.chart.length}
+function totals(){const t={};["L","G","H"].forEach(k=>{const u=wheelVec(CH.u[k],K[k]);t[k]=[0,1,2].map(c=>CH.cast[k][c]+u[c])});return t}
+function castDraw(){
+  raf=0;if(!CH)return;const cv=$("#cv"),pv=$("#pv");if(!cv)return;
+  const ctx=cv.getContext("2d"),im=ctx.createImageData(W,H),d=im.data,t=totals(),sc=CH.sc;
+  const lut=[0,1,2].map(c=>{const a=new Float32Array(256);for(let i=0;i<256;i++)a[i]=gradeCh(i/255,t.L[c],t.G[c],t.H[c]);return a});
+  const pw=pv.width,ph=pv.height,pc=pv.getContext("2d"),pim=pc.createImageData(pw,ph),pd=pim.data,cw=Math.floor(pw/3);
+  for(let i=0;i<pd.length;i+=4){pd[i]=5;pd[i+1]=5;pd[i+2]=6;pd[i+3]=255}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,o=i*4;
+    const r=lut[0][Math.round(sc.R[i]*255)],g=lut[1][Math.round(sc.G[i]*255)],b=lut[2][Math.round(sc.B[i]*255)];
+    d[o]=r*255;d[o+1]=g*255;d[o+2]=b*255;d[o+3]=255;
+    if((x+y)%2===0){const px=Math.floor(x/W*(cw-4))+2;[r,g,b].forEach((v,c)=>{const py=Math.round((1-v)*(ph-6))+3,q=(py*pw+c*cw+px)*4+c;pd[q]=Math.min(255,pd[q]+55)})}
+  }
+  for(let c=1;c<3;c++)for(let y=0;y<ph;y++){const q=(y*pw+c*cw)*4;pd[q]=pd[q+1]=pd[q+2]=50}
+  ctx.putImageData(im,0,0);pc.putImageData(pim,0,0);
+  const e=castErr(t),e0=CH.e0,score=Math.max(0,Math.min(100,Math.round(100*(1-e/Math.max(e0,.001)))));
+  const ok=e<.012;
+  $("#cm i").style.width=(ok?100:Math.min(96,score))+"%";$("#cs").textContent=ok?"NEUTRAL ✓":"Neutral "+score+"%";
+  ["L","G","H"].forEach(k=>{const p=CH.u[k],el=$("#pk"+k);el.style.left=(50+p[0]*45)+"%";el.style.top=(50-p[1]*45)+"%"});
+  if(ok&&!CH.won){CH.won=true;const s=Math.max(1,Math.round((Date.now()-CH.t0)/1000));
+    const names={L:"LIFT",G:"GAMMA",H:"GAIN"};
+    $("#cres").innerHTML='<div class="tip" style="border-color:var(--g)"><b>Neutral in '+s+'s.</b> The cast was in '+CH.pick.map(k=>names[k]).join(" + ")+'. You pushed toward the complementary colour. That\'s exactly the Offset/wheel move on a ZEE white wall.</div>';
+    if(!CH.revealed){if(!S.best.cast||s<S.best.cast)S.best.cast=s;addXP(CH.level==="easy"?10:20,"Cast Hunter")}}
+}
+function castSched(){if(!raf)raf=requestAnimationFrame(castDraw)}
+function gameCast(){
+  CH={sc:buildScene(),level:(S.gm.castLv||"easy")};castNew(CH.level);CH.e0=castErr(totals());
+  openSheet('<h1>Cast Hunter</h1><p class="sub small">Drag the wheels like the Primaries panel. Watch the grey chart at the bottom of the frame and the parade below: neutral = R, G and B traces line up. Double-tap a wheel to reset it.</p>'+
+  '<div class="seg" style="margin:12px 0"><button data-a="lv" data-v="easy" class="'+(CH.level==="easy"?"on":"")+'">EASY · 1 range</button><button data-a="lv" data-v="hard" class="'+(CH.level==="hard"?"on":"")+'">HARD · mixed</button></div>'+
+  '<div class="gwrap"><div class="cgrid"><canvas id="cv" width="'+W+'" height="'+H+'"></canvas><div class="cside"><span class="lbl" style="color:var(--mu);margin:0">RGB PARADE · R | G | B</span><canvas id="pv" width="300" height="110"></canvas><span class="mono small" id="cs"></span><div class="meter" id="cm"><i></i></div><p class="muted small" style="margin:0">Grey chart = bottom strip. Neutral when the three traces sit level.</p></div></div>'+
+  '<div class="wheels">'+[["L","LIFT"],["G","GAMMA"],["H","GAIN"]].map(([k,l])=>'<div class="wh"><div class="wheel" data-w="'+k+'"><div class="puck" id="pk'+k+'"></div></div>'+l+'</div>').join("")+'</div>'+
+  '<div id="cres"></div><div class="row"><button class="btn ghost" style="flex:1" data-a="reveal">Hint</button><button class="btn" style="flex:2" data-a="castnew">New cast</button></div></div>');
+  document.querySelectorAll(".wheel").forEach(wEl=>{
+    const k=wEl.dataset.w;let last=0;
+    const mv=e=>{const r=wEl.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1,y=-((e.clientY-r.top)/r.height*2-1);x/=.9;y/=.9;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}CH.u[k]=[x,y];castSched()};
+    wEl.addEventListener("pointerdown",e=>{const n=Date.now();if(n-last<300){CH.u[k]=[0,0];castSched();last=0;return}last=n;wEl.setPointerCapture(e.pointerId);mv(e);wEl.onpointermove=mv});
+    wEl.addEventListener("pointerup",()=>{wEl.onpointermove=null});wEl.addEventListener("pointercancel",()=>{wEl.onpointermove=null});
+  });
+  castDraw();
+}
+
+/* ─── NODE ORDER ─── */
+let PZS=null;
+function gamePz(i){
+  if(i===undefined)i=Math.floor(Math.random()*PZ.length);const p=PZ[i];
+  PZS={i,pool:p.n.map((x,k)=>k).sort(()=>Math.random()-.5),seq:[],checked:false};
+  pzDraw();
+}
+function pzDraw(){
+  const p=PZ[PZS.i];
+  let o='<h1>Node Order</h1><p class="sub small">Scenario '+(PZS.i+1)+'/'+PZ.length+'</p><div class="card hero"><h3>'+esc(p.t)+'</h3><p class="sub small">Tap the nodes in the order they belong, left → right in the node graph.</p></div>'+
+  '<h2>Your tree</h2><div class="pzslot">'+(PZS.seq.length?PZS.seq.map((k,pos)=>'<button class="pzc '+(PZS.checked?(k===pos?"ok":"no"):"")+'" data-a="pzrm" data-v="'+pos+'">'+String(pos+1).padStart(2,"0")+' · '+esc(p.n[k])+'</button>').join(""):'<p class="muted small">Empty. Tap nodes below.</p>')+'</div>'+
+  '<h2>Nodes</h2><div class="pzslot">'+PZS.pool.filter(k=>!PZS.seq.includes(k)).map(k=>'<button class="pzc" data-a="pzadd" data-v="'+k+'">'+esc(p.n[k])+'</button>').join("")+'</div>';
+  if(PZS.checked){const ok=PZS.seq.every((k,pos)=>k===pos);o+='<div class="tip" style="border-color:'+(ok?"var(--g)":"var(--r)")+'"><b>'+(ok?"Correct.":"Not yet. Red nodes are in the wrong slot.")+'</b> '+esc(p.w)+'</div>'}
+  o+='<div class="row" style="margin-top:14px"><button class="btn ghost" style="flex:1" data-a="pzreset">Reset</button>'+(PZS.seq.length===p.n.length&&!PZS.checked?'<button class="btn" style="flex:2" data-a="pzcheck">Check tree</button>':'<button class="btn" style="flex:2" data-a="pznext">Next scenario</button>')+'</div>';
+  openSheet(o);
+}
+
+/* ─── FLASH ─── */
+let FS=null;
+function gameFlash(){let q=dueCards();if(!q.length)q=FC.map((c,i)=>i).sort(()=>Math.random()-.5);q=q.sort(()=>Math.random()-.5).slice(0,10);FS={q,i:0,flip:false,got:0};flDraw()}
+function flDraw(){
+  if(FS.i>=FS.q.length){openSheet('<h1>Done.</h1><p class="sub">'+FS.got+'/'+FS.q.length+' known. Missed cards come back tomorrow, known ones later and later.</p><div class="row" style="margin-top:16px"><button class="btn ghost" style="flex:1" data-a="close">Back</button><button class="btn" style="flex:1" data-a="game" data-v="flash">Again</button></div>');return}
+  const c=FC[FS.q[FS.i]],bx=(S.fc[FS.q[FS.i]]||{}).b||0;
+  openSheet('<h1>Flash</h1><p class="sub small mono">'+(FS.i+1)+' / '+FS.q.length+' · BOX '+bx+'/5</p><div class="card flash hero" data-a="flip"><div><small>'+(FS.flip?"ANSWER":"WHAT'S THE MOVE? · TAP")+'</small>'+esc(c[0])+(FS.flip?'<div class="ans" style="margin-top:14px">'+esc(c[1])+'</div>':'')+'</div></div>'+
+  (FS.flip?'<div class="row"><button class="btn ghost" style="flex:1" data-a="fl" data-v="0">Missed</button><button class="btn" style="flex:1" data-a="fl" data-v="1">Got it</button></div>':'<button class="btn ghost full" data-a="flip">Show answer</button>'));
+}
+const IV=[0,1,3,7,16,35];
+
+/* ─── BLITZ ─── */
+let BZ=null,bzT=0;
+function allQs(){const a=[];M.forEach(m=>m.q.forEach(q=>a.push(q)));return a}
+function gameBlitz(){BZ={end:Date.now()+60000,score:0,n:0,q:null,ans:null};bzNext();bzT=setInterval(()=>{const el=$("#bzt");if(!el){clearInterval(bzT);return}const s=Math.max(0,Math.ceil((BZ.end-Date.now())/1000));el.textContent=s+"s";if(s<=0){clearInterval(bzT);bzEnd()}},250)}
+function bzNext(){const Q=allQs();BZ.q=Q[Math.floor(Math.random()*Q.length)];BZ.ans=null;bzDraw()}
+function bzDraw(){const q=BZ.q;openSheet('<div class="row" style="justify-content:space-between"><h1>Blitz</h1><span class="mono" style="font-size:22px;color:var(--ac)" id="bzt">'+Math.max(0,Math.ceil((BZ.end-Date.now())/1000))+'s</span></div><p class="sub mono small">SCORE '+BZ.score+'</p><div class="q"><b>'+esc(q.q)+'</b>'+q.o.map((op,oi)=>{let c="";if(BZ.ans!==null){if(oi===q.a)c="right";else if(oi===BZ.ans)c="wrong"}return '<button class="opt '+c+'" data-a="bz" data-v="'+oi+'">'+esc(op)+'</button>'}).join("")+'</div>')}
+function bzEnd(){const best=S.best.blitz||0,nb=BZ.score>best;if(nb)S.best.blitz=BZ.score;if(BZ.score)addXP(Math.min(30,BZ.score*2),"Blitz");save();
+  openSheet('<h1>Time.</h1><div class="grid3"><div class="stat"><b>'+BZ.score+'</b><span>correct</span></div><div class="stat"><b>'+BZ.n+'</b><span>answered</span></div><div class="stat"><b>'+(S.best.blitz||0)+'</b><span>best</span></div></div>'+(nb?'<p class="mono" style="color:var(--g)">NEW BEST</p>':'')+'<div class="row" style="margin-top:16px"><button class="btn ghost" style="flex:1" data-a="close">Back</button><button class="btn" style="flex:1" data-a="game" data-v="blitz">Again</button></div>')}
+function stopGames(){clearInterval(bzT);if(raf)cancelAnimationFrame(raf);raf=0;CH=null}
+
+/* ─── ME ─── */
+function me(){
+  const r=rankOf(S.xp);
+  openSheet('<h1>'+RANKS[r].n+'</h1><p class="sub">'+S.xp+' XP · '+Object.keys(S.done).length+'/'+M.length+' missions · streak '+streakLive()+'</p>'+
+  '<h2>Ranks</h2>'+RANKS.map((k,i)=>'<div class="card" style="opacity:'+(i<=r?1:.45)+'"><div class="row" style="justify-content:space-between"><b class="mono">'+i+' · '+k.n+'</b><span class="mono small muted">'+k.xp+' XP</span></div><p class="sub small">'+k.sub+'</p></div>').join("")+
+  '<h2>Install on Android (offline)</h2><div class="card small"><ul class="th"><li>Open this page\'s link in <b>Chrome</b> once while online.</li><li>⋮ menu → <b>Add to Home screen → Install</b>.</li><li>It now opens from your home screen with no internet. Progress lives on the phone.</li></ul></div>'+
+  '<h2>Backup</h2><div class="row"><button class="btn ghost" style="flex:1" data-a="exp">Export progress</button><label class="btn ghost" style="flex:1">Import<input type="file" accept=".json" id="imp" hidden></label></div>'+
+  '<button class="btn ghost full" style="margin-top:10px;color:var(--r)" data-a="reset">Reset everything</button><p class="muted small" style="margin-top:18px">Facts checked against the DaVinci Resolve 21.0.3 manual. Built by Pet Claude for Shibili · Modus Dubai.</p>');
+  $("#imp").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{S=Object.assign({},D0,JSON.parse(rd.result));save();toast("Imported");closeSheet()}catch(err){toast("Bad file")}};rd.readAsText(f)});
+}
+
+/* EVENTS */
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+  switch(a){
+    case "tab":tab=v;render();break;
+    case "open":mission(v);break;
+    case "close":closeSheet();break;
+    case "me":me();break;
+    case "ck":{const i=+el.dataset.i;S.cks[v]=S.cks[v]||[];S.cks[v][i]=!S.cks[v][i];save();const y=document.querySelector(".sheet").scrollTop;mission(v);document.querySelector(".sheet").scrollTop=y;break}
+    case "ans":{const qi=+el.dataset.q,oi=+el.dataset.o;S.qz[v]=S.qz[v]||{};const m=M.find(x=>x.id===v),first=S.qz[v][qi]!==m.q[qi].a;S.qz[v][qi]=oi;save();if(oi===m.q[qi].a&&first)addXP(5,"check");const y=document.querySelector(".sheet").scrollTop;mission(v);document.querySelector(".sheet").scrollTop=y;break}
+    case "clear":{const m=M.find(x=>x.id===v);if(S.done[v])break;S.done[v]=today();addXP(m.xp,m.boss?"BOSS DOWN":"cleared");closeSheet();tab="path";render();break}
+    case "game":stopGames();({cast:gameCast,pz:()=>gamePz(),flash:gameFlash,blitz:gameBlitz})[v]();break;
+    case "lv":S.gm.castLv=v;save();gameCast();break;
+    case "castnew":castNew(CH.level);CH.e0=castErr(totals());$("#cres").innerHTML="";castDraw();break;
+    case "reveal":{CH.revealed=true;const n={L:"LIFT",G:"GAMMA",H:"GAIN"},t=totals();const k=CH.pick[0],v3=CH.cast[k];const mx=v3.indexOf(Math.max(...v3)),cl=["red","green","blue"][mx];$("#cres").innerHTML='<div class="tip">Hint: <b>'+CH.pick.map(x=>n[x]).join(" + ")+'</b> is off; '+n[k]+' has too much <b>'+cl+'</b>. Push that wheel away from '+cl+'. (No XP for hinted rounds.)</div>';break}
+    case "pzadd":PZS.seq.push(+v);pzDraw();break;
+    case "pzrm":if(!PZS.checked){PZS.seq.splice(+v,1);pzDraw()}break;
+    case "pzreset":PZS.seq=[];PZS.checked=false;pzDraw();break;
+    case "pzcheck":{PZS.checked=true;const ok=PZS.seq.every((k,p)=>k===p);if(ok){S.gm.pz=S.gm.pz||{};if(!S.gm.pz[PZS.i]){S.gm.pz[PZS.i]=1;save();addXP(15,"tree")}}pzDraw();break}
+    case "pznext":gamePz((PZS.i+1)%PZ.length);break;
+    case "flip":FS.flip=!FS.flip;flDraw();break;
+    case "fl":{const id=FS.q[FS.i],s=S.fc[id]||{b:0,due:0};if(v==="1"){s.b=Math.min(5,s.b+1);FS.got++;addXP(2)}else s.b=0;s.due=dayNum(today())+IV[s.b];S.fc[id]=s;save();FS.i++;FS.flip=false;flDraw();break}
+    case "bz":{if(BZ.ans!==null||Date.now()>BZ.end)break;BZ.ans=+v;BZ.n++;if(+v===BZ.q.a)BZ.score++;bzDraw();setTimeout(()=>{if(Date.now()<BZ.end&&$("#bzt"))bzNext()},+v===BZ.q.a?350:900);break}
+    case "exp":{const js=JSON.stringify(S);try{const b=new Blob([js],{type:"application/json"}),u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download="davinci-legend-progress-"+today()+".json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(err){}
+      try{navigator.clipboard.writeText(js).then(()=>toast("Progress copied"),()=>{})}catch(err){}break}
+    case "reset":if(el.dataset.arm){S=JSON.parse(JSON.stringify(D0));save();closeSheet();toast("Wiped")}else{el.dataset.arm="1";el.textContent="Tap again to wipe ALL progress";setTimeout(()=>{if(el.isConnected){delete el.dataset.arm;el.textContent="Reset everything"}},3000)}break;
+  }
+});
+window.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sheet").innerHTML)closeSheet()});
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
